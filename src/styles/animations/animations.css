@@ -104,20 +104,19 @@ html.pt-covering .page-transition {
   --arc-h: clamp(72px, 12vw, 170px);
   position: relative;
 }
-/* Pinned unit: hero (flexible) + ribbon at its foot, always fully in
-   the first viewport — the ribbon is visible from the start, flat, and
-   only stretches (scroll-driven dome) as scrolling covers the hero. */
+/* Pinned unit: hero at its natural height (reference rhythm) + ribbon
+   at its foot, visible together in the first viewport from the start.
+   The ribbon only stretches (scroll-driven dome) as scrolling covers
+   the hero; at rest it is flat, exactly as in the reference. */
 .hero-pin {
   position: sticky;
   top: 0;
-  height: 100svh;
   display: flex;
   flex-direction: column;
   z-index: 0;
 }
 .hero-cover .hero {
-  flex: 1;
-  min-height: 0;
+  flex: none;
 }
 .hero-cover .ticker::before {
   content: "";
