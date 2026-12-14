@@ -27,6 +27,7 @@ export { initDemoShowcase, parseDemoCases } from "./demo-showcase.js";
 export { initServiceShowroom, parseServiceChannels } from "./service-showroom.js";
 export { initSmoothAnchors } from "./smooth-anchors.js";
 export { initNavigation } from "./navigation.js";
+export { initClock } from "./clock.js";
 
 import { initContactForm } from "./contact-form.js";
 import { initTimeMeter } from "./time-meter.js";
@@ -35,6 +36,7 @@ import { initDemoShowcase } from "./demo-showcase.js";
 import { initServiceShowroom } from "./service-showroom.js";
 import { initSmoothAnchors } from "./smooth-anchors.js";
 import { initNavigation } from "./navigation.js";
+import { initClock } from "./clock.js";
 
 /** Enhance every interactive component present in the document. */
 export function initAllInteractive(scope = document) {
@@ -42,6 +44,7 @@ export function initAllInteractive(scope = document) {
   initTimeMeter(scope);
   initCompareSlider(scope);
   initDemoShowcase(scope);
+  initClock(scope);
   initServiceShowroom(scope);
   if (scope === document) {
     initNavigation(scope);

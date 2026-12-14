@@ -1,19 +1,15 @@
 ---
-// "#contacto" contact block (#contacto view). Contact data stays
-// "Por confirmar" per S6 — never invented. Interactive seam: .clock hands
-// (.hour/.minute/.sec, --eyeX/--eyeY) and the empty <time> the clock
-// writer fills; [data-contact] slots for phone/email when confirmed.
+// "#contacto" contact block. Channels come from the interactive
+// ContactChannels component (T4); the clock markup is the reference's,
+// driven by scripts/interactive/clock.js (Lima time + eye tracking).
+import ContactChannels from '../interactive/ContactChannels.astro';
 ---
 
 <section class="wrap pad split contact">
   <div data-animate="reveal">
     <div class="kicker">Contacto</div>
     <h2>Hablemos.</h2>
-    <dl>
-      <div><dt>WhatsApp</dt><dd data-contact="phone">Por confirmar</dd></div>
-      <div><dt>Correo</dt><dd data-contact="email">Por confirmar</dd></div>
-      <div><dt>Atención remota</dt><dd>Todo el Perú</dd></div>
-    </dl>
+    <ContactChannels />
   </div>
   <div class="time" data-animate="reveal">
     <div class="clock" aria-hidden="true">
