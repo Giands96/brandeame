@@ -115,7 +115,7 @@ export function initDemoShowcase(scope = document) {
           box.append(nextStep);
         } else {
           const cta = el("a", "under", "Armar mi consulta");
-          cta.href = "#alcance";
+          cta.href = "/servicios#alcance";
           box.append(cta);
         }
       }
@@ -166,6 +166,17 @@ export function initDemoShowcase(scope = document) {
         );
       }
       render(focus);
+      // Text-change animation: fade/slide the new heading + body in so a
+      // case switch reads as a transition, not an instant swap.
+      if (swapped && motionAllowed()) {
+        const swapFrames = [
+          { opacity: 0, transform: "translateY(10px)" },
+          { opacity: 1, transform: "none" },
+        ];
+        const swapOptions = { duration: 340, easing: "cubic-bezier(.22,1,.36,1)" };
+        heading?.animate?.(swapFrames, swapOptions);
+        box.animate?.(swapFrames, swapOptions);
+      }
     }
 
     box.addEventListener("click", (event) => {
@@ -190,6 +201,9 @@ export function initDemoShowcase(scope = document) {
 
     controllers.set(root, { scene });
     render(false);
+    // Cross-page entry from the Demos gallery: /?demo=N#prueba preselects.
+    const demoParam = new URLSearchParams(window.location.search).get("demo");
+    if (demoParam !== null) scene(Number(demoParam));
   }
 
   // Gallery / catalog [data-demo] triggers anywhere on the page (reference:

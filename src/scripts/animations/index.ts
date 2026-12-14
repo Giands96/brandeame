@@ -121,12 +121,8 @@ function registerLoop(
   loopTweens.push({ tween, scene: trigger.closest(".loop") });
 }
 
-function hasDuplicatedTickerContent(track: Element): boolean {
-  const texts = qsa(track, "span").map((span) => span.textContent?.trim() ?? "");
-  if (texts.length < 4 || texts.length % 2 !== 0) return false;
-  const half = texts.length / 2;
-  return texts.slice(0, half).join("|") === texts.slice(half).join("|");
-}
+/* Ticker glide is CSS-driven (.ticker div glide keyframes, as in the
+   reference); intentionally no GSAP tween for it. */
 
 function setFinalStates(root: ParentNode): void {
   // Reduced motion: content must render at its final state. Nothing was
@@ -331,22 +327,6 @@ function initAnimations(scope?: ParentNode): void {
           repeat: -1,
           yoyo: true,
           delay: el.classList.contains("second") ? -1.3 : 0,
-          paused: pausedInScene(el),
-        },
-      );
-      registerLoop(tween, el);
-    });
-
-    qsa(rootNode, ".ticker div").forEach((el) => {
-      if (!hasDuplicatedTickerContent(el)) return;
-      const tween = gsap.fromTo(
-        el,
-        { xPercent: 0 },
-        {
-          xPercent: -50,
-          duration: 34,
-          ease: "none",
-          repeat: -1,
           paused: pausedInScene(el),
         },
       );

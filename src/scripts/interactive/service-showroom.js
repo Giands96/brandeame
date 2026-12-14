@@ -98,6 +98,16 @@ export function initServiceShowroom(scope = document) {
           { duration: 270, easing: "ease-out" },
         );
       }
+      // Text-change animation for the info copy/CTA swap.
+      if (changed && info && motionAllowed() && typeof info.animate === "function") {
+        info.animate(
+          [
+            { opacity: 0, transform: "translateY(10px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 340, easing: "cubic-bezier(.22,1,.36,1)" },
+        );
+      }
       if (nextButton) {
         nextButton.title =
           "Cambiar a " + channels[(channel + 1) % channels.length].name;
