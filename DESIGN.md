@@ -24,6 +24,10 @@ line-heights, letter-spacing, and casing below carry over unchanged.
 - Numeric displays (meter outputs, receipt totals, prices) → Manrope bold
   with tabular figures (`font-variant-numeric: tabular-nums`), per user
   refinement.
+- Font-swap utilities (user refinement): `.font-yorkmade` / `.font-manrope`
+  in global.css set `font-family` from the tokens above; apply the class to
+  any text run to reskin it without touching component CSS. The site header
+  (brand, nav, «Hablemos») carries `font-yorkmade` per user request.
 - Manrope loading source (file/CDN/@font-face declaration): **not evidenced in
   reference** and no Manrope file exists in `public/` — loading is an
   implementation decision for the seam task, not a design token.

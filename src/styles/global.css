@@ -105,6 +105,11 @@ strong { font-family: var(--font-body); font-weight: 700; }
 .sr, .skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .skip:focus { position: fixed; inset: 0 auto auto 0; background: var(--lime); z-index: 9999; padding: 1rem; }
 
+/* Font utilities: swap a text run's family without touching component CSS.
+   --font-display = Yorkmade, --font-body = Manrope (tokens above). */
+.font-yorkmade { font-family: var(--font-display); }
+.font-manrope { font-family: var(--font-body); }
+
 /* Header */
 header { height: var(--nav); position: sticky; top: 0; background: var(--cream); z-index: 20; transition: box-shadow .2s; }
 .scrolled header { box-shadow: 0 1px 0 #20232925; }
