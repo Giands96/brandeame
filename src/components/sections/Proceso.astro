@@ -31,7 +31,7 @@ const steps = [
   </div>
   <div data-animate="reveal">
     {steps.map((step) => (
-      <details open={step.open}><summary>{step.title}</summary><p>{step.text}</p></details>
+      <details data-accordion open={step.open}><summary>{step.title}</summary><p>{step.text}</p></details>
     ))}
   </div>
 </section>

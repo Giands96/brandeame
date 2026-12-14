@@ -378,12 +378,12 @@ header { height: var(--nav); position: sticky; top: 0; background: var(--cream);
 .console-menu button[aria-pressed="true"]:hover span { transform: translateX(.3em); text-decoration: none; }
 .channel-info { grid-area: 4 / 1; margin-top: 1.85rem; }
 .channel-info p { min-height: 2.9em; font-size: clamp(1.05rem, 1.37vw, 1.25rem); letter-spacing: -.02em; max-width: 42ch; }
-.channel-info .btn { margin-top: 1.4rem; background: var(--cream); color: var(--ink); font-size: 1.05rem; }
-.channel-info .btn:hover { background: var(--lime); }
+.channel-info .btn { margin-top: 1.4rem; background: var(--lime); color: var(--ink); border: 2px solid; box-shadow: 0 4px var(--ink); padding-inline: 1.65rem; font-size: 1.05rem; }
+.channel-info .btn:hover { background: var(--blue); border-color: var(--ink); color: var(--cream); }
 .machine { grid-area: 1 / 2 / -1 / 3; position: relative; align-self: center; isolation: isolate; margin-right: 3%; }
 .hardware { position: relative; container-type: inline-size; transform: rotate(4deg); filter: drop-shadow(.35rem 1rem .55rem #00156a66); transition: transform .55s var(--ease); }
 .hardware:hover, .hardware:focus-within { transform: rotate(0deg); }
-.cabinet { width: 100%; aspect-ratio: 1; height: auto; min-height: 220px; background: var(--ink); border-radius: 6cqw; }
+.cabinet { width: 100%; aspect-ratio: 1; height: auto; }
 .signal { width: 14%; position: absolute; right: -9%; top: -4%; color: var(--lime); transform: rotate(8deg); z-index: -1; }
 .space { position: absolute; left: 20.8%; top: 88.4%; height: 6.2%; width: 33.8%; border-radius: 1.6cqw; transition: box-shadow .24s; outline-color: var(--ink); }
 .space::before { content: ''; position: absolute; inset: -13px 0; }
