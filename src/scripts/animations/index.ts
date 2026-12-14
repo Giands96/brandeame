@@ -76,7 +76,7 @@ const REFERENCE_ENTRANCE_SELECTOR = [
   ".contact h1",
   ".contact dl > div",
   ".pad h2",
-  ".ring",
+  "#ring",
   ".worklog li",
   ".index a",
   ".cover",

@@ -96,10 +96,10 @@ html.pt-covering .page-transition {
 }
 
 /* Hero cover (home): the hero stays pinned while the ticker + Enredos
-   block rises over it. The ticker's top edge is a continuous arc (dome
-   pseudo-element in ticker blue, united with the ticker background);
-   Enredos follows in brand cream with its own arched top overlapping
-   the ticker, so no straight horizontal seam breaks the curve. */
+   block rises over it. ONE continuous arc: a blue dome pseudo-element
+   on the ticker (united with the ticker background, marquee clipped by
+   .ticker-clip inside). Enredos follows flat in brand cream below it —
+   no second dome, no negative-margin overlap hiding the ribbon. */
 .hero-cover {
   --arc-h: clamp(72px, 12vw, 170px);
   position: relative;
@@ -111,17 +111,16 @@ html.pt-covering .page-transition {
   min-height: 0;
   z-index: 0;
 }
-.hero-cover::before {
+.hero-cover .ticker::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  top: 100svh;
+  top: 0;
   translate: 0 -100%;
   height: var(--arc-h);
   background: var(--blue);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  z-index: 2;
   pointer-events: none;
 }
 .hero-cover .ticker {
@@ -131,11 +130,8 @@ html.pt-covering .page-transition {
 .hero-cover #enredos {
   position: relative;
   z-index: 2;
-  margin-top: calc(var(--arc-h) * -1);
-  padding-top: calc(var(--gap) + var(--arc-h));
   background: var(--cream);
   color: var(--ink);
-  border-radius: 50% 50% 0 0 / var(--arc-h) var(--arc-h) 0 0;
 }
 .hero-cover #enredos details {
   border-color: color-mix(in srgb, var(--ink) 18%, transparent);
@@ -152,13 +148,8 @@ html.pt-covering .page-transition {
     position: static;
     height: auto;
   }
-  .hero-cover::before {
+  .hero-cover .ticker::before {
     display: none;
-  }
-  .hero-cover #enredos {
-    margin-top: 0;
-    padding-top: var(--gap);
-    border-radius: 0;
   }
 }
 
@@ -166,11 +157,6 @@ html.motion-off .hero-cover .hero {
   position: static;
   height: auto;
 }
-html.motion-off .hero-cover::before {
+html.motion-off .hero-cover .ticker::before {
   display: none;
-}
-html.motion-off .hero-cover #enredos {
-  margin-top: 0;
-  padding-top: var(--gap);
-  border-radius: 0;
 }

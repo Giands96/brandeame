@@ -27,11 +27,13 @@ const tickerWords = [ 'Pedidos', 'Inventario', 'Seguimiento', 'Reservas', 'Produ
 </section>
 
 <div class="ticker loop" aria-hidden="true">
-  {[0, 1].map(() => (
-    <div>
-      {tickerWords.map((word) => (
-        <span>{word}<svg aria-hidden="true" viewBox="0 0 100 100"><use href="#flower"/></svg></span>
-      ))}
-    </div>
-  ))}
+  <div class="ticker-clip">
+    {[0, 1].map(() => (
+      <div>
+        {tickerWords.map((word) => (
+          <span>{word}<svg aria-hidden="true" viewBox="0 0 100 100"><use href="#flower"/></svg></span>
+        ))}
+      </div>
+    ))}
+  </div>
 </div>
