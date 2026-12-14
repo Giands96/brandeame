@@ -1,0 +1,8 @@
+# Brandeame — robots.txt
+# Allow all crawlers. No disallowed paths on this static site yet.
+User-agent: *
+Allow: /
+
+# TODO (parent seam — do not invent the domain):
+# Once the real domain is known, uncomment and replace <domain>, e.g.:
+# Sitemap: https://<domain>/sitemap-index.xml
