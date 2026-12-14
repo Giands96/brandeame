@@ -28,6 +28,7 @@ export { initServiceShowroom, parseServiceChannels } from "./service-showroom.js
 export { initSmoothAnchors } from "./smooth-anchors.js";
 export { initNavigation } from "./navigation.js";
 export { initClock } from "./clock.js";
+export { initAccordions } from "./accordions.js";
 
 import { initContactForm } from "./contact-form.js";
 /* (time meter: React island, no vanilla initializer) */
@@ -37,6 +38,7 @@ import { initServiceShowroom } from "./service-showroom.js";
 import { initSmoothAnchors } from "./smooth-anchors.js";
 import { initNavigation } from "./navigation.js";
 import { initClock } from "./clock.js";
+import { initAccordions } from "./accordions.js";
 
 /** Enhance every interactive component present in the document. */
 export function initAllInteractive(scope = document) {
@@ -44,6 +46,7 @@ export function initAllInteractive(scope = document) {
   initCompareSlider(scope);
   initDemoShowcase(scope);
   initClock(scope);
+  initAccordions(scope);
   initServiceShowroom(scope);
   if (scope === document) {
     initNavigation(scope);

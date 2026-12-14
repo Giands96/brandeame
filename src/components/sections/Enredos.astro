@@ -46,7 +46,7 @@ const snags = [
     <div class="ring" aria-hidden="true"><div class="img-slot img-slot--blue" data-asset="ring-phone"></div></div>
     <div class="snag-options" data-animate="reveal">
       {snags.map((snag) => (
-        <details name="snag" open={snag.open}>
+        <details name="snag" data-accordion open={snag.open}>
           <summary>{snag.title}</summary>
           <p>{snag.body}</p>
           <p><b>Primer cambio</b>{snag.change}</p>
