@@ -29,6 +29,7 @@ export { initSmoothAnchors } from "./smooth-anchors.ts";
 export { initNavigation } from "./navigation.ts";
 export { initClock } from "./clock.ts";
 export { initAccordions } from "./accordions.ts";
+export { initCatalogArt } from "./catalog-art.ts";
 
 import { initContactForm } from "./contact-form.ts";
 /* (time meter: React island, no vanilla initializer) */
@@ -39,6 +40,7 @@ import { initSmoothAnchors } from "./smooth-anchors.ts";
 import { initNavigation } from "./navigation.ts";
 import { initClock } from "./clock.ts";
 import { initAccordions } from "./accordions.ts";
+import { initCatalogArt } from "./catalog-art.ts";
 
 /** Enhance every interactive component present in the document. */
 export function initAllInteractive(scope: ParentNode = document): void {
@@ -47,6 +49,7 @@ export function initAllInteractive(scope: ParentNode = document): void {
   initDemoShowcase(scope);
   initClock(scope);
   initAccordions(scope);
+  initCatalogArt(scope);
   initServiceShowroom(scope);
   if (scope === document) {
     initNavigation(scope);

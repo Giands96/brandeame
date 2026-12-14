@@ -401,6 +401,8 @@ header { height: var(--nav); position: sticky; top: 0; background: var(--cream);
 
 /* Catalog */
 .catalog .split { align-items: start; }
+/* Per-article art clones are mobile-only (shown by the ≤1000px rules below). */
+.offers .art { display: none; }
 .art { position: sticky; top: calc(50svh - min(18vw, 242px) + 35px); background: var(--blue); border-radius: 10%; aspect-ratio: 1; container-type: inline-size; display: grid; place-items: center; }
 .art > div { grid-area: 1 / 1; position: relative; width: 75%; background: var(--cream); color: var(--ink); border: .7cqw solid; border-radius: 4cqw; box-shadow: 1.8cqw 2cqw; transition: opacity .38s var(--ease), transform .62s var(--ease); opacity: 0; transform: scale(.78) rotate(12deg); }
 .art[data-show="1"] .ticket, .art[data-show="3"] .plastic, .art:not([data-show]) .order-sheet, .art[data-show="0"] .order-sheet, .art[data-show="2"] .browser { opacity: 1; transform: rotate(-9deg); z-index: 1; }
