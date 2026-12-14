@@ -18,15 +18,16 @@
  * @param {ParentNode} [scope=document]
  * @returns {number} number of sliders enhanced
  */
-export function initCompareSlider(scope = document) {
-  const roots =
+export function initCompareSlider(scope: ParentNode = document): number {
+  const roots = (
     scope instanceof Element && scope.matches?.("[data-compare]")
       ? [scope]
-      : [...scope.querySelectorAll("[data-compare]")];
+      : [...scope.querySelectorAll("[data-compare]")]
+  ) as HTMLElement[];
 
   for (const root of roots) {
     if (root.dataset.enhanced === "compare-slider") continue;
-    const input = root.querySelector("[data-compare-input]");
+    const input = root.querySelector<HTMLInputElement>("[data-compare-input]");
     if (!input) continue;
     root.dataset.enhanced = "compare-slider";
 

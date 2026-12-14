@@ -23,7 +23,7 @@
  * - "before" — old catalogue layer (reference default copy).
  * - "after" — new product-card layer (reference default copy).
  *
- * DOM contract (src/scripts/interactive/compare-slider.js): root
+ * DOM contract (src/scripts/interactive/compare-slider.ts): root
  * [data-compare] with style="--x:<initial>%", control
  * [data-compare-input]. Visual clipping CSS (.compare .old/.new/.bar)
  * is owned by T1/global styles; this component only guarantees the
@@ -114,6 +114,6 @@ const clamped = Math.min(100, Math.max(0, initial));
 </style>
 
 <script>
-  import { initCompareSlider } from "../../scripts/interactive/compare-slider.js";
+  import { initCompareSlider } from "../../scripts/interactive/compare-slider.ts";
   initCompareSlider();
 </script>

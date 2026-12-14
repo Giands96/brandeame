@@ -31,22 +31,23 @@
  * @param {ParentNode} [scope=document]
  * @returns {number} number of forms enhanced
  */
-export function initContactForm(scope = document) {
-  const forms =
+export function initContactForm(scope: ParentNode = document): number {
+  const forms = (
     scope instanceof Element && scope.matches?.("[data-contact-form]")
       ? [scope]
-      : [...scope.querySelectorAll("[data-contact-form]")];
+      : [...scope.querySelectorAll("[data-contact-form]")]
+  ) as HTMLElement[];
 
   for (const form of forms) {
     if (form.dataset.enhanced === "contact-form") continue;
-    const need = form.querySelector("[data-contact-need]");
-    const draft = form.querySelector("[data-contact-draft]");
-    const draftText = draft?.querySelector("p");
+    const need = form.querySelector<HTMLTextAreaElement>("[data-contact-need]");
+    const draft = form.querySelector<HTMLElement>("[data-contact-draft]");
+    const draftText = draft?.querySelector<HTMLElement>("p");
     const draftStatus = form.querySelector("[data-draft-status]");
     const formStatus = form.querySelector("[data-form-status]");
-    const copyButton = form.querySelector("[data-contact-copy]");
-    const whatsappLink = form.querySelector("[data-whatsapp-link]");
-    const emailLink = form.querySelector("[data-email-link]");
+    const copyButton = form.querySelector<HTMLElement>("[data-contact-copy]");
+    const whatsappLink = form.querySelector<HTMLAnchorElement>("[data-whatsapp-link]");
+    const emailLink = form.querySelector<HTMLAnchorElement>("[data-email-link]");
     if (!need || !draft || !draftText) continue;
     form.dataset.enhanced = "contact-form";
 
@@ -74,7 +75,7 @@ export function initContactForm(scope = document) {
       /* storage unavailable: form still works without the handoff */
     }
 
-    const setStatus = (el, text) => {
+    const setStatus = (el: Element | null | undefined, text: string): void => {
       if (el) el.textContent = text;
     };
 
@@ -89,7 +90,7 @@ export function initContactForm(scope = document) {
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const chosen = [...form.querySelectorAll('input[name="service"]:checked')].map(
+      const chosen = [...form.querySelectorAll<HTMLInputElement>('input[name="service"]:checked')].map(
         (el) => el.value,
       );
       if (!chosen.length && !need.value.trim()) {
@@ -139,7 +140,7 @@ export function initContactForm(scope = document) {
     copyButton?.addEventListener("click", async () => {
       let ok = false;
       try {
-        await navigator.clipboard.writeText(draftText.textContent);
+        await navigator.clipboard.writeText(draftText.textContent ?? "");
         ok = true;
       } catch {
         const range = document.createRange();

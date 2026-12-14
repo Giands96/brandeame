@@ -9,7 +9,7 @@
  * the Layout (or index page) <script>:
  *
  *   import { initNavigation, initSmoothAnchors } from
- *     "../../scripts/interactive/index.js";
+ *     "../../scripts/interactive/index.ts";
  *   initNavigation();       // no-op until T1 adds data-menu-toggle /
  *                           // aria-controls markup to the header
  *   initSmoothAnchors();    // same-page anchor smooth scroll + focus
@@ -20,28 +20,28 @@
  * renders without JavaScript).
  */
 
-export { initContactForm } from "./contact-form.js";
+export { initContactForm } from "./contact-form.ts";
 /* Time meter moved to the React island: components/interactive/TimeMeterReact.tsx */
-export { initCompareSlider } from "./compare-slider.js";
-export { initDemoShowcase, parseDemoCases } from "./demo-showcase.js";
-export { initServiceShowroom, parseServiceChannels } from "./service-showroom.js";
-export { initSmoothAnchors } from "./smooth-anchors.js";
-export { initNavigation } from "./navigation.js";
-export { initClock } from "./clock.js";
-export { initAccordions } from "./accordions.js";
+export { initCompareSlider } from "./compare-slider.ts";
+export { initDemoShowcase, parseDemoCases } from "./demo-showcase.ts";
+export { initServiceShowroom, parseServiceChannels } from "./service-showroom.ts";
+export { initSmoothAnchors } from "./smooth-anchors.ts";
+export { initNavigation } from "./navigation.ts";
+export { initClock } from "./clock.ts";
+export { initAccordions } from "./accordions.ts";
 
-import { initContactForm } from "./contact-form.js";
+import { initContactForm } from "./contact-form.ts";
 /* (time meter: React island, no vanilla initializer) */
-import { initCompareSlider } from "./compare-slider.js";
-import { initDemoShowcase } from "./demo-showcase.js";
-import { initServiceShowroom } from "./service-showroom.js";
-import { initSmoothAnchors } from "./smooth-anchors.js";
-import { initNavigation } from "./navigation.js";
-import { initClock } from "./clock.js";
-import { initAccordions } from "./accordions.js";
+import { initCompareSlider } from "./compare-slider.ts";
+import { initDemoShowcase } from "./demo-showcase.ts";
+import { initServiceShowroom } from "./service-showroom.ts";
+import { initSmoothAnchors } from "./smooth-anchors.ts";
+import { initNavigation } from "./navigation.ts";
+import { initClock } from "./clock.ts";
+import { initAccordions } from "./accordions.ts";
 
 /** Enhance every interactive component present in the document. */
-export function initAllInteractive(scope = document) {
+export function initAllInteractive(scope: ParentNode = document): void {
   initContactForm(scope);
   initCompareSlider(scope);
   initDemoShowcase(scope);

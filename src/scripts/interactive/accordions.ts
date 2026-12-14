@@ -12,14 +12,19 @@
 const DURATION_MS = 360;
 const EASING = "cubic-bezier(.22,1,.36,1)";
 
-function motionAllowed() {
+function motionAllowed(): boolean {
   return (
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
     !document.documentElement.classList.contains("motion-off")
   );
 }
 
-function animateHeight(details, from, to, onDone) {
+function animateHeight(
+  details: HTMLDetailsElement,
+  from: number,
+  to: number,
+  onDone: () => void,
+): void {
   details.style.overflow = "hidden";
   const animation = details.animate(
     [{ height: `${from}px` }, { height: `${to}px` }],
@@ -34,7 +39,7 @@ function animateHeight(details, from, to, onDone) {
   animation.finished.then(finish, finish);
 }
 
-function closeDetails(details) {
+function closeDetails(details: HTMLDetailsElement): void {
   const summary = details.querySelector("summary");
   const from = details.offsetHeight;
   const to = summary ? summary.offsetHeight : 0;
@@ -44,7 +49,7 @@ function closeDetails(details) {
   });
 }
 
-function openDetails(details) {
+function openDetails(details: HTMLDetailsElement): void {
   const summary = details.querySelector("summary");
   const summaryHeight = summary ? summary.offsetHeight : 0;
   details.open = true;
@@ -52,11 +57,12 @@ function openDetails(details) {
   animateHeight(details, summaryHeight, details.scrollHeight, () => {});
 }
 
-export function initAccordions(scope = document) {
-  const groups =
+export function initAccordions(scope: ParentNode = document): number {
+  const groups = (
     scope instanceof Element && scope.matches?.("details[data-accordion]")
       ? [scope]
-      : [...scope.querySelectorAll("details[data-accordion]")];
+      : [...scope.querySelectorAll("details[data-accordion]")]
+  ) as HTMLDetailsElement[];
 
   for (const details of groups) {
     if (details.dataset.enhanced === "accordion") continue;
@@ -77,7 +83,7 @@ export function initAccordions(scope = document) {
       // Exclusive named group: close siblings with the same name.
       if (details.name) {
         document
-          .querySelectorAll(`details[data-accordion][name="${details.name}"]`)
+          .querySelectorAll<HTMLDetailsElement>(`details[data-accordion][name="${details.name}"]`)
           .forEach((sibling) => {
             if (sibling !== details && sibling.open && !sibling.dataset.animating) {
               closeDetails(sibling);

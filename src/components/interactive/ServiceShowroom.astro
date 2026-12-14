@@ -19,7 +19,7 @@
  * Channel data (name/route/cta/desc) is the reference copy at lines
  * 1214-1219, single-sourced below and serialised into the root's
  * data-service-channels attribute for the script
- * (src/scripts/interactive/service-showroom.js). On load the channel
+ * (src/scripts/interactive/service-showroom.ts). On load the channel
  * matching the URL hash (e.g. #web) is pre-selected, mirroring the
  * reference alignService().
  *
@@ -163,6 +163,6 @@ const channelsJson = JSON.stringify(channels);
 </div>
 
 <script>
-  import { initServiceShowroom } from "../../scripts/interactive/service-showroom.js";
+  import { initServiceShowroom } from "../../scripts/interactive/service-showroom.ts";
   initServiceShowroom();
 </script>

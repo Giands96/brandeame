@@ -419,11 +419,11 @@ function initAnimations(scope?: ParentNode): void {
         toRotation(0);
       };
 
-      stage.addEventListener("pointermove", onMove, { passive: true });
-      stage.addEventListener("pointerleave", onLeave);
+      (stage as HTMLElement).addEventListener("pointermove", onMove, { passive: true });
+      (stage as HTMLElement).addEventListener("pointerleave", onLeave);
       cleanups.push(() => {
-        stage.removeEventListener("pointermove", onMove);
-        stage.removeEventListener("pointerleave", onLeave);
+        (stage as HTMLElement).removeEventListener("pointermove", onMove);
+        (stage as HTMLElement).removeEventListener("pointerleave", onLeave);
       });
     });
 

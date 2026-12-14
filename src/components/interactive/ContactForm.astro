@@ -20,7 +20,7 @@
  * - contactHref?: string (default "#contacto") — "Contacto" link in the
  *   draft (reference copy).
  *
- * Slots: none. Behaviour: src/scripts/interactive/contact-form.js
+ * Slots: none. Behaviour: src/scripts/interactive/contact-form.ts
  * (auto-initialised by the <script> below; safe without JS — the form
  * fields and copy render as plain HTML, submit is a no-op reload).
  *
@@ -123,6 +123,6 @@ const emailHrefBase = emailValue ? `mailto:${emailValue}` : "";
 </form>
 
 <script>
-  import { initContactForm } from "../../scripts/interactive/contact-form.js";
+  import { initContactForm } from "../../scripts/interactive/contact-form.ts";
   initContactForm();
 </script>

@@ -14,18 +14,19 @@
  * The panel gets the `open` class; all visual styling stays with T1.
  */
 
-function enhancePair(toggle) {
+function enhancePair(toggle: HTMLElement): void {
   if (toggle.dataset.enhanced === "navigation") return;
   const controls = toggle.getAttribute("aria-controls");
-  const panel = (controls && document.getElementById(controls)) ||
-    document.querySelector("[data-nav]");
+  const panel: HTMLElement | null =
+    (controls && document.getElementById(controls)) ||
+    document.querySelector<HTMLElement>("[data-nav]");
   if (!panel) return;
   toggle.dataset.enhanced = "navigation";
 
-  function setOpen(isOpen) {
+  function setOpen(isOpen: boolean): void {
     toggle.setAttribute("aria-expanded", String(isOpen));
     toggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-    panel.classList.toggle("open", isOpen);
+    panel?.classList.toggle("open", isOpen);
   }
 
   toggle.addEventListener("click", () => {
@@ -33,7 +34,7 @@ function enhancePair(toggle) {
   });
 
   panel.addEventListener("click", (event) => {
-    if (event.target.closest?.("a")) setOpen(false);
+    if ((event.target as Element | null)?.closest?.("a")) setOpen(false);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -46,8 +47,8 @@ function enhancePair(toggle) {
   document.addEventListener("click", (event) => {
     if (toggle.getAttribute("aria-expanded") !== "true") return;
     const header = toggle.closest("header");
-    const insidePanel = panel.contains(event.target);
-    const insideHeader = header?.contains(event.target);
+    const insidePanel = panel.contains(event.target as Node | null);
+    const insideHeader = header?.contains(event.target as Node | null);
     if (!insidePanel && !insideHeader) setOpen(false);
   });
 }
@@ -56,8 +57,8 @@ function enhancePair(toggle) {
  * @param {ParentNode} [scope=document]
  * @returns {number} number of toggles enhanced
  */
-export function initNavigation(scope = document) {
-  const toggles = [...scope.querySelectorAll("[data-menu-toggle]")];
+export function initNavigation(scope: ParentNode = document): number {
+  const toggles = [...scope.querySelectorAll<HTMLElement>("[data-menu-toggle]")];
   for (const toggle of toggles) enhancePair(toggle);
   return toggles.length;
 }

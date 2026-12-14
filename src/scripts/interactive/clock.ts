@@ -5,17 +5,17 @@
  * toward the pointer. No-ops when .clock is absent (every other page).
  */
 
-export function initClock(scope = document) {
-  const clock = scope.querySelector?.(".clock");
+export function initClock(scope: ParentNode = document): number {
+  const clock = scope.querySelector<HTMLElement>(".clock");
   if (!clock || clock.dataset.enhanced === "clock") return 0;
   clock.dataset.enhanced = "clock";
 
   const timeEl =
     clock.closest(".time")?.querySelector("time") ??
     document.querySelector(".time time");
-  const hourEl = clock.querySelector(".hour");
-  const minuteEl = clock.querySelector(".minute");
-  const secEl = clock.querySelector(".sec");
+  const hourEl = clock.querySelector<HTMLElement>(".hour");
+  const minuteEl = clock.querySelector<HTMLElement>(".minute");
+  const secEl = clock.querySelector<HTMLElement>(".sec");
 
   const clockFormat = new Intl.DateTimeFormat("es-PE", {
     timeZone: "America/Lima",

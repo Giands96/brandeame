@@ -8,7 +8,7 @@
  * advance/restart. All copy is the reference copy, single-sourced in
  * the `cases` array below and serialised into the root's
  * data-demo-cases attribute for the script
- * (src/scripts/interactive/demo-showcase.js).
+ * (src/scripts/interactive/demo-showcase.ts).
  *
  * Props:
  * - images?: Array<{ src: string; alt?: string }> — per-case photo for
@@ -140,6 +140,6 @@ const casesJson = JSON.stringify(cases);
 </div>
 
 <script>
-  import { initDemoShowcase } from "../../scripts/interactive/demo-showcase.js";
+  import { initDemoShowcase } from "../../scripts/interactive/demo-showcase.ts";
   initDemoShowcase();
 </script>

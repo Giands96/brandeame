@@ -24,18 +24,18 @@
 
 let installed = false;
 
-function isNaturallyFocusable(element) {
+function isNaturallyFocusable(element: Element): boolean {
   return /^(?:a|button|input|select|textarea|summary)$/i.test(element.tagName) ||
     element.hasAttribute("tabindex");
 }
 
-export function initSmoothAnchors() {
+export function initSmoothAnchors(): number {
   if (installed || typeof document === "undefined") return 0;
   installed = true;
 
   document.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const anchor = event.target.closest?.('a[href^="#"]');
+    const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
     if (!anchor || anchor.hasAttribute("download")) return;
     if (anchor.target && anchor.target !== "_self") return;
     const { hash, pathname } = anchor;
@@ -43,12 +43,12 @@ export function initSmoothAnchors() {
     if (pathname && pathname !== window.location.pathname) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const behavior = reduced ? "instant" : "smooth";
+    const behavior: ScrollBehavior = reduced ? "instant" : "smooth";
 
     if (hash === "#contenido") {
       event.preventDefault();
-      const content =
-        document.getElementById("contenido") || document.querySelector("main");
+      const content = (document.getElementById("contenido") ||
+        document.querySelector("main")) as HTMLElement | null;
       window.scrollTo({ top: 0, behavior });
       if (content) {
         if (!isNaturallyFocusable(content)) content.setAttribute("tabindex", "-1");
@@ -62,7 +62,7 @@ export function initSmoothAnchors() {
       return;
     }
 
-    let target = null;
+    let target: HTMLElement | null = null;
     try {
       target = document.getElementById(decodeURIComponent(hash.slice(1)));
     } catch {
