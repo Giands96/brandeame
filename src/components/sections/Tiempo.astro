@@ -1,35 +1,12 @@
 ---
-// "#tiempo" time meter. Interactive seam (static defaults from the reference):
-// inputs #mins/#times/#days, outputs mirror values, totals #total-day,
-// #total-week, #total-month (aria-live), CTA #send-time.
+// "#tiempo" time meter. Mounts the interactive TimeMeter component (T4),
+// whose [data-time-meter] contract the behaviour script enhances; the
+// static T1 markup carried only ids, so the sliders never wired up.
+import TimeMeter from '../interactive/TimeMeter.astro';
 ---
 
 <section class="pad meter-zone" id="tiempo">
   <div class="wrap split">
-    <div class="meter-text" data-animate="reveal">
-      <div class="kicker">Calculadora de tiempo</div>
-      <h2>Son solo<br /><em>cinco minutos.</em></h2>
-      <p>Hasta que lo haces diez veces al día. Piensa en una tarea que repites, como copiar pedidos o buscar comprobantes. Ajusta los valores a tu semana.</p>
-      <div class="knobs">
-        <label for="mins">Minutos por tarea <output for="mins">5</output></label>
-        <input id="mins" type="range" min="1" max="60" value="5" />
-        <label for="times">Veces al día <output for="times">10</output></label>
-        <input id="times" type="range" min="1" max="60" value="10" />
-        <label for="days">Días por semana <output for="days">6</output></label>
-        <input id="days" type="range" min="1" max="7" value="6" />
-      </div>
-    </div>
-    <div class="receipt-zone" data-animate="reveal">
-      <div class="receipt">
-        <div class="receipt-name">BRANDEAME</div>
-        <div class="receipt-info">Tiempo de trabajo</div>
-        <div class="sum-row"><span>En un día</span><b id="total-day">50 min</b></div>
-        <div class="sum-row"><span>En una semana</span><b id="total-week">5 h</b></div>
-        <div class="sum-total" aria-live="polite" aria-atomic="true"><span>En cuatro semanas</span><strong id="total-month">20 h</strong></div>
-        <div aria-hidden="true" class="receipt-code"></div>
-      </div>
-      <p>Es el tiempo que ocupa la tarea. Para estimar el ahorro habría que probar el cambio.</p>
-      <a href="#alcance" class="btn" id="send-time">Incluir en mi consulta</a>
-    </div>
+    <TimeMeter scopeHref="/servicios#alcance" />
   </div>
 </section>
