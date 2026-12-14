@@ -1,0 +1,19 @@
+/*
+ * Tailwind CSS v4 entry (user request: Tailwind for styles).
+ * The @theme below IS the Brandeame design-token layer (see DESIGN.md §0/§2):
+ * it generates utilities such as bg-brand, text-cream, bg-lime-pop and the
+ * font-yorkmade / font-manrope family utilities used across the site.
+ * The legacy ported reference stylesheet (global.css) is loaded after this
+ * file and still carries the section styles; new or touched styles should
+ * prefer Tailwind utilities, and sections migrate component-by-component.
+ */
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #073bee;
+  --color-cream: #fff8ed;
+  --color-ink: #202329;
+  --color-lime-pop: #c8e86b;
+  --font-yorkmade: "Yorkmade", serif;
+  --font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
