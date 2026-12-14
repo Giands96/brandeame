@@ -61,8 +61,8 @@ img { height: auto; object-fit: contain; }
 .img-slot--ink { background: var(--ink); }
 
 h1, h2, .brand, .big-brand, .index b, .wordplay b, .ticker span, .compare-link b,
-.preview b, .ticket b, .plastic b, .compare .new b, .receipt-name, .sum-total strong,
-.knobs output, .console-menu, .duo-title {
+.preview b, .ticket b, .plastic b, .compare .new b, .receipt-name,
+.console-menu, .duo-title {
   font-family: var(--font-display);
   font-weight: 400;
   line-height: .94;
@@ -75,7 +75,18 @@ em { font-style: normal; color: var(--accent); }
 p { max-width: 43ch; text-wrap: pretty; }
 h2 + p, .intro p { margin-top: 1.5rem; }
 p + p { margin-top: 1rem; }
-strong { font-family: var(--font-display); font-weight: 400; letter-spacing: -.02em; }
+/* User refinement: bold emphasis inside body copy is Manrope bold, not the
+   display face. Yorkmade is reserved for titles and display labels above. */
+strong { font-family: var(--font-body); font-weight: 700; }
+
+/* Numeric displays always use Manrope bold with tabular figures. */
+.knobs output, .sum-row b, .sum-total strong, .shop-preview small,
+.compare .new .num {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
 
 .ink, footer, .blue { --accent: var(--lime); color: var(--cream); background: var(--ink); }
 .blue { background: var(--blue); }

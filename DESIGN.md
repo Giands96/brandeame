@@ -18,7 +18,12 @@ line-heights, letter-spacing, and casing below carry over unchanged.
 - Reference display family `Poster` → apply `--font-display` (Yorkmade).
 - Reference body family `Body` → apply `--font-body` (Manrope).
 - Reference strong text (e.g. `.pitch p strong{font:700 1em/1.4 Body}` at small
-  widths) → Yorkmade per this override.
+  widths) → **Manrope bold** per user refinement: `<strong>`/`<b>` emphasis
+  inside body copy always uses `--font-body` at weight 700, never the display
+  face. Yorkmade remains for titles and display labels only.
+- Numeric displays (meter outputs, receipt totals, prices) → Manrope bold
+  with tabular figures (`font-variant-numeric: tabular-nums`), per user
+  refinement.
 - Manrope loading source (file/CDN/@font-face declaration): **not evidenced in
   reference** and no Manrope file exists in `public/` — loading is an
   implementation decision for the seam task, not a design token.
@@ -77,7 +82,7 @@ evidenced**.
 | Paragraphs | `max-width:43ch;text-wrap:pretty`; `p{margin-top:1rem}` in later contexts | `p{…}` |
 | Hero pitch | `.pitch p{max-width:46ch;font-size:clamp(1.05rem,1.37vw,1.38rem);line-height:1.32;letter-spacing:-.027em;text-wrap:balance}` | `.pitch p` |
 | Kicker (eyebrow) | `font-weight:bold;font-size:.91rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.65rem;color:var(--accent)`, with `.kicker:before{content:'';height:1.1em;width:4px;background:currentColor;transform:skew(-16deg)}` | `.kicker`, `.kicker:before` |
-| Receipt total | `font:400 clamp(2.5rem,4.35vw,4.2rem)/1 Poster;color:var(--blue)` → display token per override | `.sum-total strong` |
+| Receipt total | `font:400 clamp(2.5rem,4.35vw,4.2rem)/1 Poster;color:var(--blue)` → Manrope numeric per user refinement (size/color unchanged) | `.sum-total strong` |
 | Knob output | `font:400 1.8rem/1 Poster;color:var(--blue);font-variant-numeric:tabular-nums` → display token per override | `.knobs output` |
 | Big brand (footer) | `font-size:min(16.3vw,222px);line-height:.92;color:var(--cream)`, hover `--lime` | `.big-brand`, `.big-brand:hover` |
 | Brand (header) | `font-size:clamp(1.75rem,2.45vw,2.5rem);letter-spacing:-.048em;transform:rotate(-3deg);color:var(--cream);-webkit-text-stroke:.16em var(--blue)` | `.brand` |
