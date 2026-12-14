@@ -122,6 +122,23 @@ html.pt-covering .page-transition {
   background: var(--blue);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   pointer-events: none;
+  /* Scroll-driven stretch: the ribbon starts flat (normal state) and the
+     dome grows from the ticker's top edge as the first viewport of scroll
+     passes — the ribbon stretches up covering the hero, then hands over
+     to Enredos. Browsers without scroll-timeline keep the static arc. */
+  transform-origin: bottom;
+  animation: ticker-arc-grow linear both;
+  animation-timeline: scroll();
+  animation-range: 0px 100svh;
+}
+
+@keyframes ticker-arc-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 .hero-cover .ticker {
   position: relative;
