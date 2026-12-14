@@ -1,11 +1,53 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Enredos from '../components/sections/Enredos.astro';
+import Tiempo from '../components/sections/Tiempo.astro';
+import Prueba from '../components/sections/Prueba.astro';
+import HomeMenu from '../components/sections/HomeMenu.astro';
+import Bench from '../components/sections/Bench.astro';
+import ByTeam from '../components/sections/ByTeam.astro';
+import Studio from '../components/sections/Studio.astro';
+import Origen from '../components/sections/Origen.astro';
+import Vision from '../components/sections/Vision.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Comparar from '../components/sections/Comparar.astro';
+import Showroom from '../components/sections/Showroom.astro';
+import Catalog from '../components/sections/Catalog.astro';
+import Proceso from '../components/sections/Proceso.astro';
+import Alcance from '../components/sections/Alcance.astro';
+import Contacto from '../components/sections/Contacto.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Single-page assembly mirroring the reference view groups. The data-page
+// wrappers are hooks for the interactive lane's view switching.
 ---
 
 <Layout>
-	<Welcome />
+  <div id="inicio" data-page="inicio">
+    <Hero />
+    <Enredos />
+    <Tiempo />
+    <Prueba />
+    <HomeMenu />
+    <Bench />
+    <ByTeam />
+  </div>
+  <div id="nosotros" data-page="nosotros">
+    <Studio />
+    <Origen />
+    <Vision />
+  </div>
+  <div id="demos" data-page="demos">
+    <Gallery />
+    <Comparar />
+  </div>
+  <div id="servicios" data-page="servicios">
+    <Showroom />
+    <Catalog />
+    <Proceso />
+    <Alcance />
+  </div>
+  <div id="contacto" data-page="contacto">
+    <Contacto />
+  </div>
 </Layout>

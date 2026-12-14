@@ -1,0 +1,27 @@
+---
+// Demos gallery (.gallery/.mosaic, #demos view). Interactive seam: anchors
+// carry [data-demo] and images carry [data-img] for the demo writer.
+const demos = [
+  { id: 0, title: 'Tienda', sub: 'Arma un pedido' },
+  { id: 1, title: 'Inmobiliaria', sub: 'Elige una visita' },
+  { id: 2, title: 'Restaurante', sub: 'Prueba la carta' },
+];
+---
+
+<section class="ink gallery">
+  <h2 class="sr">Demos por negocio</h2>
+  <div class="mosaic" data-animate="reveal">
+    {demos.map((demo) => (
+      <a href="#prueba" data-demo={demo.id}>
+        <img data-img={demo.id} alt="" />
+        <span>{demo.title} <small>{demo.sub}</small></span>
+      </a>
+    ))}
+    <a href="#comparar" class="compare-link">
+      <svg viewBox="0 0 126 135" aria-hidden="true"><use href="#cursor"/></svg>
+      <b>ANTES<br />Y DESPUÉS</b>
+      <small>Compara dos catálogos</small>
+    </a>
+  </div>
+  <p>Elige una escena para probarla. Todos los negocios y productos son ejemplos.</p>
+</section>

@@ -1,23 +1,81 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
+import '../styles/animations/animations.css';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import SiteFooter from '../components/ui/SiteFooter.astro';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Brandeame · Mejora de procesos y sistemas a medida en Perú',
+  description = 'Ordenamos los procesos de tu negocio y creamos herramientas a medida para gestionar pedidos, citas, inventarios y tareas en equipo. Atendemos en todo el Perú.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFF8ED" />
+    <title>{title}</title>
+    <!-- Manrope (body) via Google Fonts; display=swap keeps text readable while loading. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="/Yorkmade%20Demo.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <!-- Shared SVG symbols referenced by sections via <use href="#…">. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="flower" viewBox="0 0 100 100"><g fill="currentColor"><rect x="40" y="2" width="20" height="96" rx="10"/><rect x="40" y="2" width="20" height="96" rx="10" transform="rotate(45 50 50)"/><rect x="40" y="2" width="20" height="96" rx="10" transform="rotate(90 50 50)"/><rect x="40" y="2" width="20" height="96" rx="10" transform="rotate(135 50 50)"/></g></symbol>
+        <symbol id="shine" viewBox="0 0 80 95"><path d="M38 4C37 31 27 43 3 48Q36 51 40 91Q44 53 77 46Q43 42 38 4Z" fill="currentColor" stroke="#202329" stroke-width="4" stroke-linejoin="round"/></symbol>
+        <symbol id="cursor" viewBox="0 0 126 135"><path d="M15 10L113 73 71 81 91 121 68 132 48 90 16 119Z" fill="#202329" stroke="#202329" stroke-width="5" stroke-linejoin="round"/><path d="M9 4L107 67 65 75 85 115 62 126 42 84 10 113Z" fill="#c8e86b" stroke="#202329" stroke-width="5" stroke-linejoin="round"/><path d="m19 25 1 46" stroke="#FFF8ED" stroke-width="6" stroke-linecap="round"/></symbol>
+        <symbol id="scribble" viewBox="0 0 420 34"><path d="M6 28Q112 2 414 8Q270 11 86 28" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <SiteHeader />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      import { initAnimations, destroyAnimations } from "../scripts/animations/index.ts";
+      import { initAllInteractive } from "../scripts/interactive/index.js";
+
+      initAnimations();
+      initAllInteractive();
+
+      // Manual motion toggle (reference behaviour): persisted as
+      // brandeame-motion in localStorage; hidden under reduced-motion.
+      const motionControl = document.querySelector(".motion-control");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (motionControl && !prefersReduced) {
+        motionControl.hidden = false;
+        const applyMotion = (off: boolean) => {
+          document.documentElement.classList.toggle("motion-off", off);
+          motionControl.setAttribute("aria-pressed", String(off));
+          window.localStorage.setItem("brandeame-motion", off ? "off" : "on");
+          if (off) destroyAnimations();
+          else initAnimations();
+        };
+        if (window.localStorage.getItem("brandeame-motion") === "off") applyMotion(true);
+        motionControl.addEventListener("click", () => {
+          applyMotion(!document.documentElement.classList.contains("motion-off"));
+        });
+      }
+    </script>
+  </body>
+</html>

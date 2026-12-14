@@ -1,0 +1,37 @@
+---
+// "#proceso" steps accordion (.steps details).
+const steps = [
+  {
+    title: 'Recorremos tu negocio',
+    open: true,
+    text: 'Trae un pedido, una reserva o una consulta habitual. Vemos cómo llega y qué ocurre hasta que la atiendes.',
+  },
+  {
+    title: 'Acordamos alcance y precio',
+    open: false,
+    text: 'Detallamos las páginas, funciones o piezas físicas, el plazo y el costo. También dejamos por escrito qué corre por separado, como el dominio o el alojamiento.',
+  },
+  {
+    title: 'Probamos contigo',
+    open: false,
+    text: 'Para un proceso probamos el nuevo recorrido con una tarea real y revisamos el resultado. En proyectos digitales evaluamos un prototipo y probamos el recorrido en móvil y escritorio. Para productos físicos verificamos el enlace y el modelo elegido.',
+  },
+  {
+    title: 'Entregamos y explicamos',
+    open: false,
+    text: 'Revisamos la entrega contigo, te mostramos cómo usarla y dejamos claro cómo actualizar el contenido y qué soporte acordamos.',
+  },
+];
+---
+
+<section class="pad wrap split steps" id="proceso">
+  <div data-animate="reveal">
+    <div class="kicker">El proceso</div>
+    <h2>De la charla<br /><em>a la entrega.</em></h2>
+  </div>
+  <div data-animate="reveal">
+    {steps.map((step) => (
+      <details open={step.open}><summary>{step.title}</summary><p>{step.text}</p></details>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+// "#enredos" snag accordion. Interactive seam: links carry [data-problem]
+// copy the query writer uses to prefill #alcance. Named <details name="snag">
+const snags = [
+  {
+    title: '«Ya lo anoté en otro lado»',
+    open: true,
+    body: 'Ventas registra el pedido en un chat, almacén lo copia a una hoja y despacho vuelve a pedir la dirección.',
+    change: 'Una sola ficha acompaña al pedido. Cada área completa su parte y consulta los mismos datos.',
+    cta: 'Revisar mi proceso',
+    problem: 'Registramos los mismos datos varias veces. Queremos seguir cada pedido desde ventas hasta la entrega.',
+  },
+  {
+    title: '«Pensé que tú lo ibas a hacer»',
+    open: false,
+    body: 'Una cotización queda pendiente porque nadie sabe quién debe llamar al cliente.',
+    change: 'Asignar un responsable, una fecha y la siguiente acción a cada solicitud. Así el equipo puede revisar lo pendiente al abrir el día.',
+    cta: 'Ordenar el seguimiento',
+    problem: 'Se nos quedan solicitudes sin atender. Queremos asignar responsables y fechas de seguimiento.',
+  },
+  {
+    title: '«Esa hora ya estaba tomada»',
+    open: false,
+    body: 'Dos personas confirman citas por canales distintos sin ver que el horario ya está ocupado.',
+    change: 'Usar una agenda compartida que reserve la hora al confirmar y libere el turno si el cliente cancela.',
+    cta: 'Revisar mis reservas',
+    problem: 'Se cruzan las citas que llegan por distintos canales. Queremos coordinar los horarios en una agenda compartida.',
+  },
+  {
+    title: '«En la hoja todavía hay stock»',
+    open: false,
+    body: 'El sistema dice que queda una unidad, pero almacén ya la separó para otro pedido.',
+    change: 'Distinguir lo disponible de lo reservado y registrar cada salida cuando ocurre, para que ventas sepa qué puede ofrecer.',
+    cta: 'Revisar mi inventario',
+    problem: 'El inventario no coincide con lo que queda disponible. Queremos coordinar las reservas, ventas y salidas de almacén.',
+  },
+];
+---
+
+<section class="ink loop pad" id="enredos">
+  <div class="wrap snag">
+    <div class="snag-title" data-animate="reveal">
+      <div class="kicker">El día a día</div>
+      <h2>Aquí se enreda<br /><em>el trabajo.</em></h2>
+    </div>
+    <div class="ring" aria-hidden="true"><div class="img-slot img-slot--blue" data-asset="ring-phone"></div></div>
+    <div class="snag-options" data-animate="reveal">
+      {snags.map((snag) => (
+        <details name="snag" open={snag.open}>
+          <summary>{snag.title}</summary>
+          <p>{snag.body}</p>
+          <p><b>Primer cambio</b>{snag.change}</p>
+          <a href="#alcance" class="under" data-problem={snag.problem}>{snag.cta}</a>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

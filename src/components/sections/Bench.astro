@@ -1,0 +1,33 @@
+---
+// Bench example (.bench.blue) with the .worklog timeline.
+const steps = [
+  {
+    title: 'Seguir una orden',
+    text: 'Ventas recibe el encargo. Corte y costura anotan avances en sus propias libretas. Para dar una fecha, hay que consultar a ambos.',
+  },
+  {
+    title: 'Probar un cambio',
+    text: 'Una orden compartida muestra la fecha de entrega y quién tiene el trabajo. Al terminar una etapa, el responsable registra el avance.',
+  },
+  {
+    title: 'Comprobar si funcionó',
+    text: 'Comparamos cuánto tarda ventas en responder antes y después del cambio, y revisamos cuántos pedidos siguen sin fecha.',
+  },
+];
+---
+
+<section class="blue pad bench">
+  <div class="wrap split">
+    <div data-animate="reveal">
+      <div class="kicker">Un ejemplo de mejora</div>
+      <h2>Del «ya casi»<br />al <em>«listo para entregar».</em></h2>
+      <p>En un taller de confección, cada llamada para consultar un pedido interrumpe la producción. El primer paso es acordar cómo saber en qué etapa va cada encargo.</p>
+      <a class="under" href="#proceso">Así trabajamos contigo</a>
+    </div>
+    <ol class="worklog" data-animate="reveal">
+      {steps.map((step) => (
+        <li><h3>{step.title}</h3><p>{step.text}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+// Home menu (.home-menu / .principle) + service index links to the catalog.
+const indexItems = [
+  { href: '#procesos', title: 'Mejora de procesos', text: 'Detectar pasos repetidos y repartir tareas' },
+  { href: '#sistemas', title: 'Sistemas a medida', text: 'Conectar ventas, inventario y agenda' },
+  { href: '#web', title: 'Webs y catálogos', text: 'Recibir consultas con los datos completos' },
+  { href: '#nfc', title: 'NFC y QR', text: 'Facilitar el acceso a catálogos y reseñas' },
+];
+---
+
+<section class="pad wrap home-menu">
+  <div class="kicker" data-animate="reveal">Cómo trabajamos</div>
+  <div class="split principle" data-animate="reveal">
+    <h2>Primero el proceso.<br /><em>Luego la herramienta.</em></h2>
+    <p>Seguimos una tarea real junto a quienes la hacen. A veces basta con quitar un paso o acordar quién responde. Cuando hace falta tecnología, diseñamos la solución y la probamos con tu equipo.</p>
+  </div>
+  <div class="index" data-animate="reveal">
+    {indexItems.map((item) => (
+      <a href={item.href}><b>{item.title}</b><span>{item.text}</span><i aria-hidden="true">+</i></a>
+    ))}
+  </div>
+</section>

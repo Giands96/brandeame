@@ -1,0 +1,35 @@
+---
+// "#alcance" quote brief (.lime). Interactive seam: form#brief with service
+// checkboxes, textarea#need (maxlength 800), #extra-brief status (filled
+// from [data-problem] links / #send-time), and #draft output with #copy.
+const services = ['Mejora de procesos', 'Sistema a medida', 'Diseño web', 'NFC y QR'];
+---
+
+<section class="lime pad" id="alcance">
+  <div class="wrap split">
+    <div data-animate="reveal">
+      <div class="kicker">Presupuesto</div>
+      <h2>Cómo cotizamos<br />tu proyecto.</h2>
+      <p>Cuéntanos qué tarea te está quitando tiempo y quiénes participan. Primero definimos qué conviene cambiar. Con ese alcance te proponemos un plazo y un precio.</p>
+    </div>
+    <form id="brief" data-animate="reveal">
+      <fieldset>
+        <legend>Arma tu consulta</legend>
+        <small>Puedes dejar estas opciones en blanco si aún no sabes qué elegir.</small>
+        {services.map((service) => (
+          <label><input type="checkbox" value={service} /> {service}</label>
+        ))}
+      </fieldset>
+      <label for="need">Describe una tarea que te gustaría mejorar</label>
+      <small id="extra-brief" role="status"></small>
+      <textarea id="need" rows="3" maxlength="800" placeholder="Copiamos cada pedido del chat a dos hojas y a veces se pierde la dirección."></textarea>
+      <button class="btn" type="submit">Preparar mensaje</button>
+      <div id="draft" hidden>
+        <p></p>
+        <button type="button" class="under" id="copy">Copiar texto</button>
+        <a class="under" href="#contacto">Contacto</a>
+        <small role="status"></small>
+      </div>
+    </form>
+  </div>
+</section>

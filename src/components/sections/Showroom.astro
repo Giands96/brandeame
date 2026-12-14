@@ -1,0 +1,11 @@
+---
+// Servicios showroom (.showroom.blue.loop, #servicios view). The interactive
+// ServiceShowroom component (T4) renders the console and self-initializes;
+// this section keeps the reference wrapper and a no-JS fallback.
+import ServiceShowroom from '../interactive/ServiceShowroom.astro';
+---
+
+<section class="showroom blue loop">
+  <ServiceShowroom />
+  <noscript><a href="#procesos">Procesos</a> · <a href="#web">Diseño web</a> · <a href="#sistemas">Sistemas</a> · <a href="#nfc">NFC y QR</a></noscript>
+</section>

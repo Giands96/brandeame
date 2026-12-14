@@ -1,0 +1,30 @@
+---
+// Site footer. [data-view] on a parent toggles .farewell visibility (see global.css).
+const navItems = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#demos', label: 'Demos' },
+  { href: '#contacto', label: 'Contacto' },
+  { href: '/legal/aviso-legal', label: 'Aviso legal' },
+  { href: '/legal/politica-de-privacidad', label: 'Privacidad' },
+  { href: '/legal/terminos-de-uso', label: 'Términos' },
+  { href: '/legal/cookies', label: 'Cookies' },
+];
+---
+
+<footer>
+  <div class="wrap">
+    <div class="farewell" data-animate="reveal">
+      <h2>Empecemos por <em>una tarea.</em></h2>
+      <a class="btn" href="#alcance">Preparar mi consulta</a>
+    </div>
+    <div class="bottom">
+      <nav class="nav" aria-label="Pie de página">
+        {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+      <a class="back" href="#contenido">Volver arriba</a>
+    </div>
+    <a class="big-brand" href="#inicio">BRANDEAME</a>
+  </div>
+</footer>

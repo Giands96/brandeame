@@ -1,0 +1,18 @@
+---
+// "#comparar" before/after slider. Interactive seam: range input sets --x
+// on .compare (0–100); .new/.old layers and .bar keep reference hooks.
+---
+
+<section id="comparar" class="wrap pad split">
+  <div data-animate="reveal">
+    <div class="kicker">Antes y después</div>
+    <h2>La misma zapatilla.<br /><em>Otra compra.</em></h2>
+    <p>Desliza la línea para comparar una lista de productos con una ficha que muestra la foto, las tallas y el precio en un solo lugar.</p>
+  </div>
+  <div class="compare" style="--x:48%" data-animate="reveal">
+    <div class="new"><img data-img="0" alt="" /><b>Azul 01 &nbsp; S/ 180</b><span>38 &nbsp; 39 &nbsp; 40 &nbsp; 41</span></div>
+    <div class="old"><b>Catálogo de calzado</b><hr />Modelo 01 / Azul<br />Tallas del 38 al 41<br />Precio S/ 180<hr />Modelo 02 / Verde<br />Consultar disponibilidad<hr />Pedidos por mensaje</div>
+    <div class="bar" aria-hidden="true"></div>
+    <input type="range" value="48" min="0" max="100" aria-label="Porcentaje visible del catálogo anterior" />
+  </div>
+</section>

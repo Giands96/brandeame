@@ -1,0 +1,27 @@
+---
+// "#contacto" contact block (#contacto view). Contact data stays
+// "Por confirmar" per S6 — never invented. Interactive seam: .clock hands
+// (.hour/.minute/.sec, --eyeX/--eyeY) and the empty <time> the clock
+// writer fills; [data-contact] slots for phone/email when confirmed.
+---
+
+<section class="wrap pad split contact">
+  <div data-animate="reveal">
+    <div class="kicker">Contacto</div>
+    <h2>Hablemos.</h2>
+    <dl>
+      <div><dt>WhatsApp</dt><dd data-contact="phone">Por confirmar</dd></div>
+      <div><dt>Correo</dt><dd data-contact="email">Por confirmar</dd></div>
+      <div><dt>Atención remota</dt><dd>Todo el Perú</dd></div>
+    </dl>
+  </div>
+  <div class="time" data-animate="reveal">
+    <div class="clock" aria-hidden="true">
+      <div class="face"><i></i><i></i></div>
+      <span class="hour"></span>
+      <span class="minute"></span>
+      <span class="sec"></span>
+    </div>
+    <p>Lima, Perú &nbsp;·&nbsp; <time></time></p>
+  </div>
+</section>

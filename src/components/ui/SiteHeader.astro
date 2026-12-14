@@ -1,0 +1,26 @@
+---
+// Site header. Hooks for the interactive lane: .menu-toggle (aria-expanded /
+// aria-controls="principal"), .motion-control[hidden], nav#principal.nav.
+// GSAP lane may toggle .scrolled on <html> for the header shadow.
+const navItems = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#demos', label: 'Demos' },
+];
+---
+
+<header>
+  <div class="top wrap">
+    <a class="brand" href="#inicio" aria-label="Brandeame, inicio">BRANDEAME</a>
+    <nav class="nav" id="principal" data-nav aria-label="Principal">
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a class="only-mob" href="#contacto">Contacto</a>
+    </nav>
+    <div class="controls">
+      <button class="motion-control" aria-label="Pausar animaciones" aria-pressed="false" hidden><span></span></button>
+      <a href="#contacto" class="talk">Hablemos</a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="principal"><i></i></button>
+    </div>
+  </div>
+</header>
