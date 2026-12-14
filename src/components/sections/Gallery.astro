@@ -12,7 +12,7 @@ const demos = [
   <h2 class="sr">Demos por negocio</h2>
   <div class="mosaic" data-animate="reveal">
     {demos.map((demo) => (
-      <a href="#prueba" data-demo={demo.id}>
+      <a href={`/?demo=${demo.id}#prueba`} data-demo={demo.id}>
         <img data-img={demo.id} alt="" />
         <span>{demo.title} <small>{demo.sub}</small></span>
       </a>

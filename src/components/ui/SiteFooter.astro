@@ -1,11 +1,21 @@
 ---
-// Site footer. [data-view] on a parent toggles .farewell visibility (see global.css).
+// Site footer (multipage). Main routes mirror the header; legal routes are
+// appended after Contacto. [data-view] on a parent toggles .farewell
+// visibility (see global.css).
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+const normalize = (path: string) => (path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path);
+const isCurrent = (href: string) => normalize(currentPath) === href;
+
 const navItems = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#nosotros', label: 'Nosotros' },
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#demos', label: 'Demos' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '/', label: 'Inicio' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/demos', label: 'Demos' },
+  { href: '/contacto', label: 'Contacto' },
   { href: '/legal/aviso-legal', label: 'Aviso legal' },
   { href: '/legal/politica-de-privacidad', label: 'Privacidad' },
   { href: '/legal/terminos-de-uso', label: 'Términos' },
@@ -17,14 +27,18 @@ const navItems = [
   <div class="wrap">
     <div class="farewell" data-animate="reveal">
       <h2>Empecemos por <em>una tarea.</em></h2>
-      <a class="btn" href="#alcance">Preparar mi consulta</a>
+      <a class="btn" href="/servicios#alcance">Preparar mi consulta</a>
     </div>
     <div class="bottom">
       <nav class="nav" aria-label="Pie de página">
-        {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+        {navItems.map((item) => (
+          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
       </nav>
       <a class="back" href="#contenido">Volver arriba</a>
     </div>
-    <a class="big-brand" href="#inicio">BRANDEAME</a>
+    <a class="big-brand" href="/">BRANDEAME</a>
   </div>
 </footer>

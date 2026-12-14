@@ -686,3 +686,7 @@ footer { padding: 0 0 1rem; }
 
 /* Seam (T7): hoist DemoShowcase children into the .lab grid. */
 [data-demo-showcase]{display:contents}
+
+/* Multipage nav current state (aria-current set from Astro.url.pathname). */
+.nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+footer .nav a[aria-current="page"]{color:var(--lime)}

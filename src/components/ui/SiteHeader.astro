@@ -1,25 +1,40 @@
 ---
-// Site header. Hooks for the interactive lane: .menu-toggle (aria-expanded /
-// aria-controls="principal"), .motion-control[hidden], nav#principal.nav.
-// GSAP lane may toggle .scrolled on <html> for the header shadow.
+// Site header (multipage). Routes: /, /nosotros, /servicios, /demos and
+// /contacto (the Hablemos CTA). Hooks for the interactive lane:
+// [data-menu-toggle] + aria-controls="principal", nav[data-nav],
+// .motion-control[hidden] (unhidden by the Layout motion script).
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+const normalize = (path: string) => (path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path);
+const isCurrent = (href: string) => normalize(currentPath) === href;
+
 const navItems = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#nosotros', label: 'Nosotros' },
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#demos', label: 'Demos' },
+  { href: '/', label: 'Inicio' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/demos', label: 'Demos' },
 ];
 ---
 
 <header>
   <div class="top wrap">
-    <a class="brand" href="#inicio" aria-label="Brandeame, inicio">BRANDEAME</a>
+    <a class="brand" href="/" aria-label="Brandeame, inicio">BRANDEAME</a>
     <nav class="nav" id="principal" data-nav aria-label="Principal">
-      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a class="only-mob" href="#contacto">Contacto</a>
+      {navItems.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+      <a class="only-mob" href="/contacto" aria-current={isCurrent('/contacto') ? 'page' : undefined}>
+        Contacto
+      </a>
     </nav>
     <div class="controls">
       <button class="motion-control" aria-label="Pausar animaciones" aria-pressed="false" hidden><span></span></button>
-      <a href="#contacto" class="talk">Hablemos</a>
+      <a href="/contacto" class="talk">Hablemos</a>
       <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="principal"><i></i></button>
     </div>
   </div>

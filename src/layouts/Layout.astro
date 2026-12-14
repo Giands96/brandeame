@@ -46,11 +46,11 @@ const {
       </defs>
     </svg>
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <SiteHeader />
+    <SiteHeader currentPath={Astro.url.pathname} />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter currentPath={Astro.url.pathname} />
     <script>
       import { initAnimations, destroyAnimations } from "../scripts/animations/index.ts";
       import { initAllInteractive } from "../scripts/interactive/index.js";
