@@ -50,6 +50,30 @@ export function initContactForm(scope = document) {
     if (!need || !draft || !draftText) continue;
     form.dataset.enhanced = "contact-form";
 
+    // Cross-page TimeMeter handoff (multipage): apply a pending estimate
+    // sentence from the time calculator once, then clear it.
+    try {
+      const pendingContext = window.sessionStorage.getItem("brandeame-time-context");
+      if (pendingContext) {
+        window.sessionStorage.removeItem("brandeame-time-context");
+        if (!need.value.includes(pendingContext)) {
+          const maxLength = need.maxLength > 0 ? need.maxLength : 800;
+          const next = [need.value.trim(), pendingContext].filter(Boolean).join("\n\n");
+          if (next.length <= maxLength) {
+            need.value = next;
+            need.dataset.time = pendingContext;
+            const extra = document.getElementById("extra-brief");
+            if (extra) {
+              extra.textContent =
+                "Añadimos el contexto a tu consulta. Puedes editarlo antes de copiar el mensaje.";
+            }
+          }
+        }
+      }
+    } catch {
+      /* storage unavailable: form still works without the handoff */
+    }
+
     const setStatus = (el, text) => {
       if (el) el.textContent = text;
     };

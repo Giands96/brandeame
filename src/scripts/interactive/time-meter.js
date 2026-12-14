@@ -92,7 +92,17 @@ export function initTimeMeter(scope = document) {
     send?.addEventListener("click", () => {
       const sentence = estimate();
       const note = document.getElementById("need");
-      if (!note) return;
+      if (!note) {
+        // Multipage: the form lives on /servicios#alcance — hand the
+        // sentence over via sessionStorage; initContactForm applies it
+        // on arrival. The anchor still navigates as the fallback.
+        try {
+          window.sessionStorage.setItem("brandeame-time-context", sentence);
+        } catch {
+          /* storage unavailable: anchor navigation still works */
+        }
+        return;
+      }
       const extra = document.getElementById("extra-brief");
       const current = note.value.trim();
       const prior = note.dataset.time;
