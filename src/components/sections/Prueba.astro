@@ -8,6 +8,12 @@ import DemoShowcase from '../interactive/DemoShowcase.astro';
 
 <section class="ink pad" id="prueba">
   <div class="wrap split lab">
-    <DemoShowcase />
+    <DemoShowcase
+      images={[
+        { src: '/img/zapatilla.webp', alt: 'Tienda de zapatillas' },
+        { src: '/img/edificio.webp', alt: 'Inmobiliaria' },
+        { src: '/img/cevicheria.webp', alt: 'Cevichería' },
+      ]}
+    />
   </div>
 </section>

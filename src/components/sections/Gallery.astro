@@ -2,9 +2,9 @@
 // Demos gallery (.gallery/.mosaic, #demos view). Interactive seam: anchors
 // carry [data-demo] and images carry [data-img] for the demo writer.
 const demos = [
-  { id: 0, title: 'Tienda', sub: 'Arma un pedido' },
-  { id: 1, title: 'Inmobiliaria', sub: 'Elige una visita' },
-  { id: 2, title: 'Restaurante', sub: 'Prueba la carta' },
+  { id: 0, title: 'Tienda', sub: 'Arma un pedido', img: '/img/zapatilla.webp' },
+  { id: 1, title: 'Inmobiliaria', sub: 'Elige una visita', img: '/img/edificio.webp' },
+  { id: 2, title: 'Restaurante', sub: 'Prueba la carta', img: '/img/cevicheria.webp' },
 ];
 ---
 
@@ -13,7 +13,7 @@ const demos = [
   <div class="mosaic" data-animate="reveal">
     {demos.map((demo) => (
       <a href={`/?demo=${demo.id}#prueba`} data-demo={demo.id}>
-        <img data-img={demo.id} alt="" />
+        <img data-img={demo.id} src={demo.img} alt="" />
         <span>{demo.title} <small>{demo.sub}</small></span>
       </a>
     ))}

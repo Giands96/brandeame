@@ -6,6 +6,12 @@ import ServiceShowroom from '../interactive/ServiceShowroom.astro';
 ---
 
 <section class="showroom blue loop">
-  <ServiceShowroom />
+  <ServiceShowroom>
+    <div slot="program-2" class="web-mini">
+      <div class="winbar"><i></i><i></i><i></i></div>
+      <div class="shop-preview"><img src="/img/zapatilla.webp" alt="" /><div><b>Azul 01</b><small>S/ 180</small><strong>Comprar</strong></div></div>
+      <svg viewBox="0 0 126 135"><use href="#cursor"/></svg>
+    </div>
+  </ServiceShowroom>
   <noscript><a href="#procesos">Procesos</a> · <a href="#web">Diseño web</a> · <a href="#sistemas">Sistemas</a> · <a href="#nfc">NFC y QR</a></noscript>
 </section>
