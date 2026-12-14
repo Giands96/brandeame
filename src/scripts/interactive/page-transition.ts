@@ -12,7 +12,7 @@
 
 const STORAGE_KEY = "brandeame-page-transition";
 const FLAG_MAX_AGE_MS = 5000;
-const FALLBACK_MS = 850;
+const FALLBACK_MS = 1000;
 
 function motionAllowed(): boolean {
   return (
@@ -26,20 +26,34 @@ export function initPageTransition(scope: ParentNode = document): number {
   if (!overlay || overlay.dataset.enhanced === "page-transition") return 0;
   overlay.dataset.enhanced = "page-transition";
 
-  // Arrival: the head script already put us in the covering state.
+  // Arrival: the head script already put us in the covering state. Hold
+  // the sheet until the initial fonts are ready so the reveal does not
+  // fight the font/layout swap on the new page (that race reads as an
+  // abrupt cut). A timeout bounds the wait if fonts.ready never settles.
   if (document.documentElement.classList.contains("pt-covering")) {
     try {
       window.sessionStorage.removeItem(STORAGE_KEY);
     } catch {
       /* storage unavailable: flag already consumed by the class check */
     }
-    requestAnimationFrame(() => {
+    let exitStarted = false;
+    const beginExit = (): void => {
+      if (exitStarted) return;
+      exitStarted = true;
       requestAnimationFrame(() => {
-        document.documentElement.classList.remove("pt-covering");
-        overlay.classList.add("is-exiting");
-        window.setTimeout(() => overlay.classList.remove("is-exiting"), 760);
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove("pt-covering");
+          overlay.classList.add("is-exiting");
+          window.setTimeout(() => overlay.classList.remove("is-exiting"), 980);
+        });
       });
-    });
+    };
+    window.setTimeout(beginExit, 1600);
+    if (document.fonts?.ready) {
+      void document.fonts.ready.then(beginExit, beginExit);
+    } else {
+      beginExit();
+    }
   }
 
   // Back/forward cache restore: never leave a stale sheet behind.
