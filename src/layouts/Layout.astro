@@ -90,7 +90,7 @@ const {
 
       // Manual motion toggle (reference behaviour): persisted as
       // brandeame-motion in localStorage; hidden under reduced-motion.
-      const motionControl = document.querySelector(".motion-control");
+      const motionControl = document.querySelector<HTMLButtonElement>(".motion-control");
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (motionControl && !prefersReduced) {
         motionControl.hidden = false;

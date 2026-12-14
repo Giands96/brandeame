@@ -21,10 +21,10 @@ const navItems = [
 
 <header>
   <div class="top wrap">
-    <a class="brand font-yorkmade" href="/" aria-label="Brandeame, inicio">BRANDEAME</a>
-    <nav class="nav font-yorkmade" id="principal" data-nav aria-label="Principal">
+    <a class="brand" href="/" aria-label="Brandeame, inicio">BRANDEAME</a>
+    <nav class="nav" id="principal" data-nav aria-label="Principal">
       {navItems.map((item) => (
-        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+        <a class="font-manrope uppercase" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
           {item.label}
         </a>
       ))}
@@ -34,7 +34,7 @@ const navItems = [
     </nav>
     <div class="controls">
       <button class="motion-control" aria-label="Pausar animaciones" aria-pressed="false" hidden><span></span></button>
-      <a href="/contacto" class="talk font-yorkmade">Hablemos</a>
+      <a href="/contacto" class="talk">Hablemos</a>
       <button class="menu-toggle" data-menu-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="principal"><i></i></button>
     </div>
   </div>

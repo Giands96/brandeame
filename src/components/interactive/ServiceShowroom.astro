@@ -80,7 +80,7 @@ const channelsJson = JSON.stringify(channels);
       channels.map((channel, i) => (
         <button
           type="button"
-          aria-pressed={String(i === 0)}
+          aria-pressed={i === 0}
           aria-controls={`${idPrefix}service-info`}
           data-channel={String(i)}
         >
@@ -153,7 +153,7 @@ const channelsJson = JSON.stringify(channels);
     aria-atomic="true"
   >
     <p>{first.desc}</p>
-    <a class="btn" href={first.route}>{first.cta}</a>
+    <a class="btn bg-cream hover:bg-lime-pop text-ink" href={first.route}>{first.cta}</a>
   </div>
 
   <noscript>
