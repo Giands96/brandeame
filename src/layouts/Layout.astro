@@ -35,6 +35,14 @@ const {
       rel="stylesheet"
     />
     <link rel="preload" href="/Yorkmade%20Demo.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Page-transition arrival state: runs before first paint so the blue
+         sheet already covers when arriving from an internal navigation. -->
+    <script is:inline>
+      try {
+        var t = Number(sessionStorage.getItem("brandeame-page-transition"));
+        if (t && Date.now() - t < 5000) document.documentElement.classList.add("pt-covering");
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <!-- Shared SVG symbols referenced by sections via <use href="#…">. -->
@@ -46,6 +54,7 @@ const {
         <symbol id="scribble" viewBox="0 0 420 34"><path d="M6 28Q112 2 414 8Q270 11 86 28" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
       </defs>
     </svg>
+    <div class="page-transition" aria-hidden="true"></div>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <SiteHeader currentPath={Astro.url.pathname} />
     <main id="contenido" tabindex="-1">
