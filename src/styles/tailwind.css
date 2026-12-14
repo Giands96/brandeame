@@ -106,8 +106,7 @@ p + p { margin-top: 1rem; }
 strong { font-family: var(--font-body); font-weight: 700; }
 
 /* Numeric displays always use Manrope bold with tabular figures. */
-.knobs output, .sum-row b, .sum-total strong, .shop-preview small,
-.compare .new .num {
+.knobs output, .sum-row b, .sum-total strong, .shop-preview small, .num {
   font-family: var(--font-body);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
