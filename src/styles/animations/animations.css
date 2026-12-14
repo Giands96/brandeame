@@ -18,6 +18,16 @@ html[data-gsap-motion="active"] .browser svg {
   animation: none !important;
 }
 
+/* Ticker glide is CSS-only (the reference mechanism): never gate it on
+   the GSAP on-screen observer, or a failed motion init freezes the ribbon.
+   The manual motion-off toggle still pauses it (higher specificity). */
+.ticker.loop:not(.on-screen) div {
+  animation-play-state: running !important;
+}
+html.motion-off .ticker.loop:not(.on-screen) div {
+  animation-play-state: paused !important;
+}
+
 /* The pointer-repelled layer moves on almost every pointer move. */
 .cat-repel {
   will-change: transform;

@@ -20,8 +20,8 @@ import { CustomEase } from "gsap/CustomEase";
  * - The stage cat repels from the pointer (fine pointer + mouse only,
  *   smoothed follow, max 36px displacement, rotation clamped to +/-4deg)
  *   and relaxes back to center on pointer leave.
- * - The ticker text in the reference is duplicated exactly twice, so the
- *   seamless GSAP equivalent is xPercent -50 (instead of the CSS -100%).
+ * - The ticker glide is CSS-only (reference `glide` keyframes on each
+ *   duplicated copy); it must never depend on this module being alive.
  *
  * Supported hooks (all optional; missing hooks are ignored, never thrown):
  * - `[data-animate]`            scroll reveal. Values: "rise" (default),
@@ -62,6 +62,7 @@ import { CustomEase } from "gsap/CustomEase";
  */
 
 const EASE_OUT = "brandeame-out";
+let entranceEase: string = EASE_OUT;
 const MAX_STAGGER_MS = 180;
 
 const REFERENCE_ENTRANCE_SELECTOR = [
@@ -176,14 +177,17 @@ function initAnimations(scope?: ParentNode): void {
       CustomEase.create(EASE_OUT, "M0,0,C0.22,1,0.36,1,1,1");
     }
   } catch {
-    return;
+    // CustomEase unavailable: fall back to a built-in ease instead of
+    // aborting the whole motion layer.
+    entranceEase = "power3.out";
   }
 
   const hasObserver = "IntersectionObserver" in window;
   initialized = true;
   document.documentElement.dataset.gsapMotion = "active";
 
-  activeCtx = gsap.context(() => {
+  try {
+    activeCtx = gsap.context(() => {
     // ---- Scroll reveals -------------------------------------------------
     const entranceSet = new Set<Element>([
       ...qsa(rootNode, "[data-animate]"),
@@ -218,7 +222,7 @@ function initAnimations(scope?: ParentNode): void {
                 opacity: 1,
                 duration: 0.56,
                 delay,
-                ease: EASE_OUT,
+                ease: entranceEase,
                 clearProps: "opacity",
               });
             } else if (variant === "scale") {
@@ -228,7 +232,7 @@ function initAnimations(scope?: ParentNode): void {
                 scale: 1,
                 duration: 0.56,
                 delay,
-                ease: EASE_OUT,
+                ease: entranceEase,
                 clearProps: "transform,opacity",
               });
             } else {
@@ -237,7 +241,7 @@ function initAnimations(scope?: ParentNode): void {
                 y: 0,
                 duration: 0.56,
                 delay,
-                ease: EASE_OUT,
+                ease: entranceEase,
                 clearProps: "transform,opacity",
               });
             }
@@ -474,7 +478,23 @@ function initAnimations(scope?: ParentNode): void {
     const refreshOnLoad = (): void => ScrollTrigger.refresh();
     window.addEventListener("load", refreshOnLoad, { once: true });
     cleanups.push(() => window.removeEventListener("load", refreshOnLoad));
-  });
+    });
+  } catch {
+    // A failed motion setup must never freeze the page: drop the GSAP
+    // ownership flags so the reference CSS loops run standalone, and
+    // clear any entrance inline styles already applied.
+    delete document.documentElement.dataset.gsapMotion;
+    qsa(rootNode, ".loop").forEach((scene) => scene.classList.add("on-screen"));
+    [
+      ...qsa(rootNode, "[data-animate]"),
+      ...qsa(rootNode, REFERENCE_ENTRANCE_SELECTOR),
+    ].forEach((el) => {
+      const style = (el as HTMLElement).style;
+      style?.removeProperty("transform");
+      style?.removeProperty("opacity");
+    });
+    initialized = false;
+  }
 }
 
 export { destroyAnimations, initAnimations };
