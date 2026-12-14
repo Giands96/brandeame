@@ -51,146 +51,84 @@ html.motion-off .ticker.loop:not(.on-screen) div {
   }
 }
 
-/* Page transition sheet: a super-rounded blue panel. It stretches up
-   from the bottom to cover (is-covering / html.pt-covering on arrival),
-   then keeps travelling up and off-screen (is-exiting, rounded trailing
-   edge) to reveal the new page. */
+/* The sheet covers the entire viewport at rest. The arcs sit outside
+   its top and bottom edges so the four corners stay covered on arrival. */
 .page-transition {
-  --arc-h: clamp(150px, 26vh, 320px);
+  --pt-arc: clamp(96px, 19vw, 350px);
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background: var(--blue);
-  border-radius: 50% 50% 0 0 / var(--arc-h) var(--arc-h) 0 0;
-  transform: translateY(100%) scaleY(1.06);
-  transform-origin: bottom;
+  z-index: 1000;
+  background: var(--cream, #fff8ed);
   visibility: hidden;
   pointer-events: none;
 }
-html.pt-covering .page-transition {
-  visibility: visible;
-  transform: translateY(0) scaleY(1);
-}
-.page-transition.is-covering {
-  visibility: visible;
-  transform: translateY(0) scaleY(1);
-  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.page-transition.is-exiting {
-  visibility: visible;
-  border-radius: 0 0 50% 50% / 0 0 var(--arc-h) var(--arc-h);
-  transform: translateY(-100%);
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .page-transition {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .page-transition {
-    --arc-h: clamp(100px, 20vh, 200px);
-  }
-}
-
-/* Hero cover (home): the hero stays pinned while the ticker + Enredos
-   block rises over it. ONE continuous arc: a blue dome pseudo-element
-   on the ticker (united with the ticker background, marquee clipped by
-   .ticker-clip inside). Enredos follows flat in brand cream below it —
-   no second dome, no negative-margin overlap hiding the ribbon. */
-.hero-cover {
-  --arc-h: clamp(72px, 12vw, 170px);
-  position: relative;
-}
-/* Pinned unit: hero at its natural height (reference rhythm) + ribbon
-   at its foot, visible together in the first viewport from the start.
-   The ribbon only stretches (scroll-driven dome) as scrolling covers
-   the hero; at rest it is flat, exactly as in the reference. */
-.hero-pin {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  z-index: 0;
-}
-.hero-cover .hero {
-  flex: none;
-}
-.hero-cover .ticker::before {
+.page-transition::before,
+.page-transition::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  translate: 0 -100%;
-  height: var(--arc-h);
-  background: var(--blue);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  pointer-events: none;
-  /* Scroll-driven stretch: the ribbon starts flat (normal state) and the
-     dome grows from the ticker's top edge as the first viewport of scroll
-     passes — the ribbon stretches up covering the hero, then hands over
-     to Enredos. Browsers without scroll-timeline keep the static arc. */
-  transform-origin: bottom;
-  animation: ticker-arc-grow linear both;
-  animation-timeline: scroll();
-  animation-range: 0px 100svh;
+  inset-inline: 0;
+  height: var(--pt-arc);
+  background: inherit;
 }
 
-@keyframes ticker-arc-grow {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
+.page-transition::before {
+  bottom: calc(100% - 1px);
+  clip-path: ellipse(65% 165% at 50% 165%);
+  transform-origin: bottom;
 }
-.hero-cover .ticker {
-  position: relative;
-  z-index: 2;
+
+.page-transition::after {
+  top: calc(100% - 1px);
+  clip-path: ellipse(65% 165% at 50% -65%);
+  transform-origin: top;
 }
-.hero-cover #enredos {
-  position: relative;
-  z-index: 2;
-  background: var(--cream);
-  color: var(--ink);
+
+html.pt-covering .page-transition {
+  visibility: visible;
 }
-.hero-cover #enredos details {
-  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+
+.page-transition.is-covering {
+  visibility: visible;
+  animation: pt-cover 580ms cubic-bezier(.45, .05, .25, 1) both;
 }
-.hero-cover #enredos details[open] summary {
-  color: var(--blue);
+
+.page-transition.is-covering::before {
+  animation: pt-bend 580ms ease-in-out both;
 }
-.hero-cover #enredos details b {
-  color: var(--blue);
+
+.page-transition.is-exiting {
+  visibility: visible;
+  animation: pt-reveal 660ms cubic-bezier(.4, 0, .25, 1) both;
+}
+
+.page-transition.is-exiting::after {
+  animation: pt-bend 660ms ease-in-out both;
+}
+
+@keyframes pt-cover {
+  from { transform: translateY(calc(100% + var(--pt-arc))); }
+  to { transform: translateY(0); }
+}
+
+@keyframes pt-reveal {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--pt-arc))); }
+}
+
+@keyframes pt-bend {
+  0%, 100% { transform: scaleY(.45); }
+  55% { transform: scaleY(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-pin {
-    position: static;
-    height: auto;
-  }
-  .hero-cover .hero {
-    position: static;
-    height: auto;
-    flex: none;
-  }
-  .hero-cover .ticker::before {
+  .page-transition {
     display: none;
   }
 }
 
-html.motion-off .hero-pin {
-  position: static;
-  height: auto;
-}
-html.motion-off .hero-cover .hero {
-  position: static;
-  height: auto;
-  flex: none;
-}
-html.motion-off .hero-cover .ticker::before {
+html.motion-off .page-transition {
   display: none;
 }
+
+/* Hero cover removed (revert): hero, ticker and Enredos flow normally. */

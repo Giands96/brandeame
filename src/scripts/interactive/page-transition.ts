@@ -1,18 +1,6 @@
-/**
- * Page transition — blue sheet that stretches up from the bottom on
- * internal navigation, covers the screen, then (on the new page) keeps
- * travelling upward and off-screen to reveal it. The cross-page state
- * is a sessionStorage timestamp; a tiny inline script in Layout's <head>
- * reads it before first paint and puts the sheet in its covering state
- * (html.pt-covering), so the new page never flashes uncovered. Fully
- * opt-out under prefers-reduced-motion or the manual motion-off toggle:
- * links then navigate natively. Same-page hash links, modified clicks,
- * downloads, target=_blank and external URLs are never intercepted.
- */
-
 const STORAGE_KEY = "brandeame-page-transition";
-const FLAG_MAX_AGE_MS = 5000;
-const FALLBACK_MS = 1000;
+const COVER_FALLBACK_MS = 850;
+const REVEAL_FALLBACK_MS = 900;
 
 function motionAllowed(): boolean {
   return (
@@ -21,90 +9,107 @@ function motionAllowed(): boolean {
   );
 }
 
+function afterAnimation(
+  overlay: HTMLElement,
+  name: string,
+  fallbackMs: number,
+  done: () => void,
+): () => void {
+  const timer = window.setTimeout(finish, fallbackMs);
+  overlay.addEventListener("animationend", handleEnd);
+  overlay.addEventListener("animationcancel", handleEnd);
+
+  function cancel(): void {
+    window.clearTimeout(timer);
+    overlay.removeEventListener("animationend", handleEnd);
+    overlay.removeEventListener("animationcancel", handleEnd);
+  }
+
+  function finish(): void {
+    cancel();
+    done();
+  }
+
+  function handleEnd(event: AnimationEvent): void {
+    // Pseudo-elements also emit animation events on the overlay.
+    if (event.target === overlay && !event.pseudoElement && event.animationName === name) {
+      finish();
+    }
+  }
+
+  return cancel;
+}
+
 export function initPageTransition(scope: ParentNode = document): number {
   const overlay = scope.querySelector<HTMLElement>(".page-transition");
   if (!overlay || overlay.dataset.enhanced === "page-transition") return 0;
   overlay.dataset.enhanced = "page-transition";
 
-  // Arrival: the head script already put us in the covering state. Hold
-  // the sheet until the initial fonts are ready so the reveal does not
-  // fight the font/layout swap on the new page (that race reads as an
-  // abrupt cut). A timeout bounds the wait if fonts.ready never settles.
-  if (document.documentElement.classList.contains("pt-covering")) {
-    try {
-      window.sessionStorage.removeItem(STORAGE_KEY);
-    } catch {
-      /* storage unavailable: flag already consumed by the class check */
-    }
-    let exitStarted = false;
-    const beginExit = (): void => {
-      if (exitStarted) return;
-      exitStarted = true;
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          document.documentElement.classList.remove("pt-covering");
+  const root = document.documentElement;
+  let transitioning = false;
+  let cancelCover: (() => void) | undefined;
+  let cancelReveal: (() => void) | undefined;
+  let arrivalFrame = 0;
+
+  if (root.classList.contains("pt-covering")) {
+    if (!motionAllowed()) {
+      root.classList.remove("pt-covering");
+    } else {
+      transitioning = true;
+      // Give the browser one paint with the arrival sheet fully covering.
+      arrivalFrame = window.requestAnimationFrame(() => {
+        arrivalFrame = window.requestAnimationFrame(() => {
           overlay.classList.add("is-exiting");
-          window.setTimeout(() => overlay.classList.remove("is-exiting"), 980);
+          root.classList.remove("pt-covering");
+          cancelReveal = afterAnimation(overlay, "pt-reveal", REVEAL_FALLBACK_MS, () => {
+            overlay.classList.remove("is-exiting");
+            transitioning = false;
+          });
         });
       });
-    };
-    window.setTimeout(beginExit, 1600);
-    if (document.fonts?.ready) {
-      void document.fonts.ready.then(beginExit, beginExit);
-    } else {
-      beginExit();
     }
   }
 
-  // Back/forward cache restore: never leave a stale sheet behind.
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
+    window.cancelAnimationFrame(arrivalFrame);
+    cancelCover?.();
+    cancelReveal?.();
     overlay.classList.remove("is-covering", "is-exiting");
-    document.documentElement.classList.remove("pt-covering");
-    try {
-      window.sessionStorage.removeItem(STORAGE_KEY);
-    } catch {
-      /* ignore */
-    }
+    root.classList.remove("pt-covering");
+    transitioning = false;
   });
 
-  let transitioning = false;
   document.addEventListener("click", (event) => {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
-      return;
-    }
-    if (!motionAllowed() || transitioning) return;
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+        event.metaKey || event.shiftKey || event.altKey || !motionAllowed()) return;
 
-    const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>("a[href]");
+    const anchor = event.target instanceof Element
+      ? event.target.closest<HTMLAnchorElement>("a[href]")
+      : null;
     if (!anchor || anchor.hasAttribute("download")) return;
-    if (anchor.target && anchor.target !== "_self") return;
+    if (anchor.target && anchor.target.toLowerCase() !== "_self") return;
 
-    const url = new URL(anchor.href, window.location.href);
-    if (url.origin !== window.location.origin) return;
-    if (url.pathname === window.location.pathname) return; // same-page/hash: native
+    const url = new URL(anchor.href);
+    const current = window.location;
+    if (!["http:", "https:"].includes(url.protocol) || url.origin !== current.origin) return;
+    if (url.pathname === current.pathname && url.search === current.search) return;
 
     event.preventDefault();
+    if (transitioning) return;
+
     transitioning = true;
     overlay.classList.add("is-covering");
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, String(Date.now()));
-    } catch {
-      /* arrival will simply skip the exit animation without storage */
-    }
-    // Navigate at the end of the cover animation; the timeout is only a
-    // fallback (hidden tab, interrupted transition).
-    let navigated = false;
-    const navigate = (): void => {
-      if (navigated) return;
-      navigated = true;
-      overlay.removeEventListener("transitionend", onTransitionEnd);
-      window.location.href = url.href;
-    };
-    const onTransitionEnd = (endEvent: TransitionEvent): void => {
-      if (endEvent.propertyName === "transform") navigate();
-    };
-    overlay.addEventListener("transitionend", onTransitionEnd);
-    window.setTimeout(navigate, FALLBACK_MS);
+    cancelCover = afterAnimation(overlay, "pt-cover", COVER_FALLBACK_MS, () => {
+      if (motionAllowed()) {
+        try {
+          window.sessionStorage.setItem(STORAGE_KEY, String(Date.now()));
+        } catch {
+          // Navigation works when storage is unavailable.
+        }
+      }
+      window.location.assign(url.href);
+    });
   });
 
   return 1;

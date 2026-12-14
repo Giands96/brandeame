@@ -34,13 +34,34 @@ const {
       rel="stylesheet"
     />
     <link rel="preload" href="/Yorkmade%20Demo.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Page-transition arrival state: runs before first paint so the blue
-         sheet already covers when arriving from an internal navigation. -->
+    <!-- Apply the motion preference and cover the destination before first paint. -->
     <script is:inline>
+      var pageTransitionRoot = document.documentElement;
       try {
-        var t = Number(sessionStorage.getItem("brandeame-page-transition"));
-        if (t && Date.now() - t < 5000) document.documentElement.classList.add("pt-covering");
-      } catch (e) {}
+        if (localStorage.getItem("brandeame-motion") === "off") {
+          pageTransitionRoot.classList.add("motion-off");
+        }
+      } catch {}
+
+      try {
+        var pageTransitionKey = "brandeame-page-transition";
+        var pageTransitionStamp = Number(sessionStorage.getItem(pageTransitionKey));
+        sessionStorage.removeItem(pageTransitionKey);
+        var pageTransitionAge = Date.now() - pageTransitionStamp;
+        if (
+          pageTransitionStamp > 0 &&
+          pageTransitionAge >= 0 &&
+          pageTransitionAge < 5000 &&
+          !pageTransitionRoot.classList.contains("motion-off") &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          pageTransitionRoot.classList.add("pt-covering");
+          // Restore access to the page if the animation module fails to load.
+          setTimeout(function () {
+            pageTransitionRoot.classList.remove("pt-covering");
+          }, 2500);
+        }
+      } catch {}
     </script>
   </head>
   <body>
