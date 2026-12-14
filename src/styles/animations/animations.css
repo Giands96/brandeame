@@ -104,12 +104,20 @@ html.pt-covering .page-transition {
   --arc-h: clamp(72px, 12vw, 170px);
   position: relative;
 }
-.hero-cover .hero {
+/* Pinned unit: hero (flexible) + ribbon at its foot, always fully in
+   the first viewport — the ribbon is visible from the start, flat, and
+   only stretches (scroll-driven dome) as scrolling covers the hero. */
+.hero-pin {
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 0;
+  display: flex;
+  flex-direction: column;
   z-index: 0;
+}
+.hero-cover .hero {
+  flex: 1;
+  min-height: 0;
 }
 .hero-cover .ticker::before {
   content: "";
@@ -161,18 +169,28 @@ html.pt-covering .page-transition {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-pin {
+    position: static;
+    height: auto;
+  }
   .hero-cover .hero {
     position: static;
     height: auto;
+    flex: none;
   }
   .hero-cover .ticker::before {
     display: none;
   }
 }
 
+html.motion-off .hero-pin {
+  position: static;
+  height: auto;
+}
 html.motion-off .hero-cover .hero {
   position: static;
   height: auto;
+  flex: none;
 }
 html.motion-off .hero-cover .ticker::before {
   display: none;
