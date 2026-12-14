@@ -1,0 +1,43 @@
+/*
+ * Brandeame animation styles (S5).
+ *
+ * Deliberately minimal: nothing here hides content before JS runs, so
+ * pages without the animation module (or with JS disabled) render at
+ * their final state. The module sets data-gsap-motion on <html> only
+ * when it actually drives the loops, which also disables the reference
+ * CSS keyframe loops on those hooks so CSS and GSAP never fight over
+ * the same transform.
+ */
+
+html[data-gsap-motion="active"] .cat-float,
+html[data-gsap-motion="active"] .shiny,
+html[data-gsap-motion="active"] .ticker div,
+html[data-gsap-motion="active"] .ticker svg,
+html[data-gsap-motion="active"] .pointer,
+html[data-gsap-motion="active"] .wordplay svg,
+html[data-gsap-motion="active"] .browser svg {
+  animation: none !important;
+}
+
+/* The pointer-repelled layer moves on almost every pointer move. */
+.cat-repel {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-float,
+  .shiny,
+  .ticker div,
+  .ticker svg,
+  .pointer,
+  .wordplay svg,
+  .browser svg {
+    animation: none !important;
+  }
+
+  .cat-repel,
+  .cat-float,
+  .shiny {
+    transform: none !important;
+  }
+}
