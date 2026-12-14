@@ -1,12 +1,10 @@
 ---
-// "#tiempo" time meter. Mounts the interactive TimeMeter component (T4),
-// whose [data-time-meter] contract the behaviour script enhances; the
-// static T1 markup carried only ids, so the sliders never wired up.
-import TimeMeter from '../interactive/TimeMeter.astro';
+// "#tiempo" time meter — React + TypeScript island (client:load so the
+// sliders are interactive immediately). The island renders the
+// .wrap.split grid itself; this section is only the anchor wrapper.
+import TimeMeterReact from '../interactive/TimeMeterReact';
 ---
 
 <section class="pad meter-zone" id="tiempo">
-  <div class="wrap split">
-    <TimeMeter scopeHref="/servicios#alcance" />
-  </div>
+  <TimeMeterReact client:load scopeHref="/servicios#alcance" />
 </section>

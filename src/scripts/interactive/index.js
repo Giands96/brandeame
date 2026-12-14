@@ -4,7 +4,7 @@
  * Parent integration (seam, T7): components under
  * src/components/interactive/ already include their own <script> tags
  * that call the matching initializer below, so rendering a component is
- * enough for contact form / time meter / compare slider / demo showcase
+ * enough for contact form / compare slider / demo showcase
  * / service showroom. The two page-level behaviours need one import in
  * the Layout (or index page) <script>:
  *
@@ -21,7 +21,7 @@
  */
 
 export { initContactForm } from "./contact-form.js";
-export { initTimeMeter, formatDuration } from "./time-meter.js";
+/* Time meter moved to the React island: components/interactive/TimeMeterReact.tsx */
 export { initCompareSlider } from "./compare-slider.js";
 export { initDemoShowcase, parseDemoCases } from "./demo-showcase.js";
 export { initServiceShowroom, parseServiceChannels } from "./service-showroom.js";
@@ -30,7 +30,7 @@ export { initNavigation } from "./navigation.js";
 export { initClock } from "./clock.js";
 
 import { initContactForm } from "./contact-form.js";
-import { initTimeMeter } from "./time-meter.js";
+/* (time meter: React island, no vanilla initializer) */
 import { initCompareSlider } from "./compare-slider.js";
 import { initDemoShowcase } from "./demo-showcase.js";
 import { initServiceShowroom } from "./service-showroom.js";
@@ -41,7 +41,6 @@ import { initClock } from "./clock.js";
 /** Enhance every interactive component present in the document. */
 export function initAllInteractive(scope = document) {
   initContactForm(scope);
-  initTimeMeter(scope);
   initCompareSlider(scope);
   initDemoShowcase(scope);
   initClock(scope);
