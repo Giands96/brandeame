@@ -28,12 +28,13 @@ line-heights, letter-spacing, and casing below carry over unchanged.
   in global.css set `font-family` from the tokens above; apply the class to
   any text run to reskin it without touching component CSS. The site header
   (brand, nav, «Hablemos») carries `font-yorkmade` per user request.
-- Styling system: Tailwind CSS v4 (`@tailwindcss/vite` + `src/styles/tailwind.css`)
-  carries the design tokens as its `@theme` (`--color-brand/cream/ink/lime-pop`,
-  `--font-yorkmade`, `--font-manrope` → `font-yorkmade`/`font-manrope` utilities).
-  The ported reference stylesheet (`global.css`) still carries section styles and
-  loads after Tailwind; new/touched styles use Tailwind utilities and sections
-  migrate component-by-component.
+- Styling system: Tailwind CSS v4 is the single stylesheet entry
+  (`src/styles/tailwind.css`, loaded by Layout before `animations.css`):
+  `@theme` carries the design tokens (`--color-brand/cream/ink/lime-pop`,
+  `--font-yorkmade`, `--font-manrope` → `font-yorkmade`/`font-manrope`
+  utilities), `@font-face`/`@keyframes` stay unlayered, and the ported
+  reference styles live in `@layer components` as semantic classes (GSAP/JS
+  hooks select by them). Utilities layer wins for one-off overrides in markup.
 - Manrope loading source (file/CDN/@font-face declaration): **not evidenced in
   reference** and no Manrope file exists in `public/` — loading is an
   implementation decision for the seam task, not a design token.
