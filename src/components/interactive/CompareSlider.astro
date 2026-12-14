@@ -1,0 +1,119 @@
+---
+/**
+ * CompareSlider — the before/after compare from #comparar in
+ * BRANDEAME-referencia.html (reference lines 794-798; logic line 1135).
+ * A native range input overlays two layers; input sets --x (percent) on
+ * the container and the stylesheet clips the "before" (old catalogue)
+ * layer with it. Fully keyboard operable via the native range.
+ *
+ * Props:
+ * - initial?: number (default 48) — starting --x percent (reference).
+ * - label?: string (default "Porcentaje visible del catálogo anterior")
+ *   — the range's aria-label (reference wording).
+ * - idPrefix?: string (default "") — prefixes the input id
+ *   (`${idPrefix}compare-range`).
+ * - imageSrc?: string, imageAlt?: string — optional photo shown in the
+ *   "after" layer (reference uses data-img="0"). Omit to render the
+ *   text layer only; parent/T1 owns the actual imagery.
+ *
+ * Slots:
+ * - "header" — defaults to the reference section heading copy
+ *   ("Antes y después" / "La misma zapatilla. Otra compra." / hint).
+ *   Pass an empty <CompareSlider slot="header" /> body to suppress.
+ * - "before" — old catalogue layer (reference default copy).
+ * - "after" — new product-card layer (reference default copy).
+ *
+ * DOM contract (src/scripts/interactive/compare-slider.js): root
+ * [data-compare] with style="--x:<initial>%", control
+ * [data-compare-input]. Visual clipping CSS (.compare .old/.new/.bar)
+ * is owned by T1/global styles; this component only guarantees the
+ * --x variable, an operable range (min-height 44px, visible focus).
+ *
+ * Without JS the range still renders at the initial percent and the
+ * layers show the reference split.
+ */
+interface Props {
+  initial?: number;
+  label?: string;
+  idPrefix?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+}
+
+const {
+  initial = 48,
+  label = "Porcentaje visible del catálogo anterior",
+  idPrefix = "",
+  imageSrc = "",
+  imageAlt = "",
+} = Astro.props;
+const clamped = Math.min(100, Math.max(0, initial));
+---
+
+<slot name="header">
+  <div>
+    <div class="kicker">Antes y después</div>
+    <h2>La misma zapatilla.<br /><em>Otra compra.</em></h2>
+    <p>
+      Desliza la línea para comparar una lista de productos con una ficha
+      que muestra la foto, las tallas y el precio en un solo lugar.
+    </p>
+  </div>
+</slot>
+
+<div class="compare" data-compare style={`--x:${clamped}%`}>
+  <div class="new" data-compare-after>
+    <slot name="after">
+      {imageSrc && <img src={imageSrc} alt={imageAlt} />}
+      <b>Azul 01 &nbsp; S/ 180</b>
+      <span>38 &nbsp; 39 &nbsp; 40 &nbsp; 41</span>
+    </slot>
+  </div>
+  <div class="old" data-compare-before>
+    <slot name="before">
+      <b>Catálogo de calzado</b>
+      <hr />
+      Modelo 01 / Azul<br />
+      Tallas del 38 al 41<br />
+      Precio S/ 180
+      <hr />
+      Modelo 02 / Verde<br />
+      Consultar disponibilidad
+      <hr />
+      Pedidos por mensaje
+    </slot>
+  </div>
+  <div class="bar" aria-hidden="true"></div>
+  <label class="sr sr-only" for={`${idPrefix}compare-range`}>{label}</label>
+  <input
+    id={`${idPrefix}compare-range`}
+    data-compare-input
+    type="range"
+    value={clamped}
+    min="0"
+    max="100"
+    step="1"
+    aria-label={label}
+  />
+</div>
+
+<style>
+  /* Functional minimums only; the visual compare design (clipping via
+     --x, layers, bar) is owned by the global/T1 styles. */
+  [data-compare] {
+    position: relative;
+  }
+  [data-compare-input] {
+    min-height: 44px;
+    touch-action: pan-y;
+  }
+  [data-compare-input]:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  import { initCompareSlider } from "../../scripts/interactive/compare-slider.js";
+  initCompareSlider();
+</script>

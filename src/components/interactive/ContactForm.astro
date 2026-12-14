@@ -1,0 +1,128 @@
+---
+/**
+ * ContactForm — the consultation builder form (#brief) from
+ * BRANDEAME-referencia.html (reference lines 859-865, submit/copy logic
+ * at lines 1154-1170). There is no backend in the reference and none is
+ * invented here: submit composes a draft message, shows an honest
+ * preview, and offers copy-to-clipboard. Channel links (WhatsApp /
+ * email) are rendered ONLY when the parent configures a real value via
+ * props; otherwise the draft states the channel is "Por confirmar".
+ *
+ * Props:
+ * - idPrefix?: string (default "") — prefixes every id so the component
+ *   can be mounted more than once. With the default, ids match the
+ *   reference exactly: brief, need, extra-brief, draft, copy.
+ * - whatsapp?: string — configured number (any format). When set, the
+ *   draft shows a WhatsApp link whose ?text= is filled with the composed
+ *   message on submit. When empty, no link is rendered.
+ * - email?: string — configured address. When set, the draft shows a
+ *   mailto: link whose ?body= is filled on submit. When empty, no link.
+ * - contactHref?: string (default "#contacto") — "Contacto" link in the
+ *   draft (reference copy).
+ *
+ * Slots: none. Behaviour: src/scripts/interactive/contact-form.js
+ * (auto-initialised by the <script> below; safe without JS — the form
+ * fields and copy render as plain HTML, submit is a no-op reload).
+ *
+ * Integration note: TimeMeter's "Incluir en mi consulta" CTA targets
+ * the textarea id `${idPrefix}need` (default "need") and the status
+ * `${idPrefix}extra-brief` — keep idPrefix "" if both are mounted.
+ */
+interface Props {
+  idPrefix?: string;
+  whatsapp?: string;
+  email?: string;
+  contactHref?: string;
+}
+
+const {
+  idPrefix = "",
+  whatsapp = "",
+  email = "",
+  contactHref = "#contacto",
+} = Astro.props;
+
+const services = [
+  "Mejora de procesos",
+  "Sistema a medida",
+  "Diseño web",
+  "NFC y QR",
+];
+const whatsappDigits = whatsapp.replace(/\D/g, "");
+const whatsappHref = whatsappDigits ? `https://wa.me/${whatsappDigits}` : "";
+const emailValue = email.trim();
+const emailHrefBase = emailValue ? `mailto:${emailValue}` : "";
+---
+
+<form
+  id={`${idPrefix}brief`}
+  data-contact-form
+>
+  <fieldset>
+    <legend>Arma tu consulta</legend>
+    <small>Puedes dejar estas opciones en blanco si aún no sabes qué elegir.</small>
+    {
+      services.map((service) => (
+        <label>
+          <input type="checkbox" name="service" value={service} /> {service}
+        </label>
+      ))
+    }
+  </fieldset>
+
+  <label for={`${idPrefix}need`}>Describe una tarea que te gustaría mejorar</label>
+  <small id={`${idPrefix}extra-brief`} role="status"></small>
+  <textarea
+    id={`${idPrefix}need`}
+    data-contact-need
+    rows="3"
+    maxlength="800"
+    placeholder="Copiamos cada pedido del chat a dos hojas y a veces se pierde la dirección."
+  ></textarea>
+
+  <p data-form-status role="status"></p>
+
+  <button class="btn" type="submit">Preparar mensaje</button>
+
+  <div id={`${idPrefix}draft`} data-contact-draft hidden>
+    <p></p>
+    {
+      whatsappHref && (
+        <a
+          class="under"
+          data-whatsapp-link
+          data-base-href={whatsappHref}
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Enviar por WhatsApp
+        </a>
+      )
+    }
+    {
+      emailHrefBase && (
+        <a class="under" data-email-link data-base-href={emailHrefBase} href={emailHrefBase}>
+          Enviar por correo
+        </a>
+      )
+    }
+    {
+      !whatsappHref && !emailHrefBase && (
+        <small data-channel-pending>
+          WhatsApp y correo: por confirmar. Tu mensaje todavía no se ha enviado.
+        </small>
+      )
+    }
+    <button type="button" class="under" id={`${idPrefix}copy`} data-contact-copy>
+      Copiar texto
+    </button>
+    <a class="under" href={contactHref}>Contacto</a>
+    <small role="status" data-draft-status></small>
+  </div>
+</form>
+
+<script>
+  import { initContactForm } from "../../scripts/interactive/contact-form.js";
+  initContactForm();
+</script>

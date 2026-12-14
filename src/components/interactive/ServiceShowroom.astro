@@ -1,0 +1,168 @@
+---
+/**
+ * ServiceShowroom — the services console from .showroom in
+ * BRANDEAME-referencia.html (reference lines 801-841; channel data and
+ * selectService() logic at lines 1214-1257). Four toggle buttons
+ * (Procesos / Sistemas / Diseño web / NFC y QR) switch one visible
+ * "program" screen, retarget the detail link and the live info region,
+ * and a `.space` button cycles to the next service. Arrow/Home/End
+ * keys move between the buttons (reference behaviour).
+ *
+ * Props:
+ * - idPrefix?: string (default "") — prefixes ids. Default matches the
+ *   reference: service-info.
+ *
+ * Slots (one mini-screen per service; reference defaults render, parent
+ * may replace any slot with its visuals):
+ * - "program-0" … "program-3" (Procesos / Sistemas / Diseño web / NFC y QR)
+ *
+ * Channel data (name/route/cta/desc) is the reference copy at lines
+ * 1214-1219, single-sourced below and serialised into the root's
+ * data-service-channels attribute for the script
+ * (src/scripts/interactive/service-showroom.js). On load the channel
+ * matching the URL hash (e.g. #web) is pre-selected, mirroring the
+ * reference alignService().
+ *
+ * DOM contract: root [data-service-showroom]; buttons [data-channel]
+ * aria-pressed + aria-controls; panels [data-service-program]
+ * (hidden except active); detail link [data-service-detail]; next
+ * button [data-service-next]; info [data-service-info]
+ * aria-live="polite" aria-atomic="true" with <p> + <a>.
+ *
+ * Without JS: the first program screen and the Procesos info render,
+ * plus the reference <noscript> nav links.
+ */
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = "" } = Astro.props;
+
+const channels = [
+  {
+    name: "Procesos",
+    route: "#procesos",
+    cta: "Ver mejora de procesos",
+    desc: "Revisamos una tarea con tu equipo y definimos qué pasos quitar, quién la atiende y cómo medir el cambio.",
+  },
+  {
+    name: "Sistemas",
+    route: "#sistemas",
+    cta: "Ver sistemas a medida",
+    desc: "Un panel a medida para saber qué se vendió, qué queda en stock y qué falta entregar.",
+  },
+  {
+    name: "Diseño web",
+    route: "#web",
+    cta: "Ver diseño web",
+    desc: "Webs, tiendas y catálogos que reúnen los datos de cada consulta para que tu equipo pueda atenderla.",
+  },
+  {
+    name: "NFC y QR",
+    route: "#nfc",
+    cta: "Ver NFC y QR",
+    desc: "Tarjetas y exhibidores para abrir tu catálogo o dejar una reseña desde el celular.",
+  },
+];
+const first = channels[0];
+const channelsJson = JSON.stringify(channels);
+---
+
+<div class="wrap console-inner" data-service-showroom data-service-channels={channelsJson}>
+  <h2 class="console-name" data-animate="reveal">Servicios</h2>
+  <div
+    class="console-menu"
+    role="group"
+    aria-label="Elige un servicio para ver una muestra"
+    data-service-buttons
+  >
+    {
+      channels.map((channel, i) => (
+        <button
+          type="button"
+          aria-pressed={String(i === 0)}
+          aria-controls={`${idPrefix}service-info`}
+          data-channel={String(i)}
+        >
+          <span>{channel.name}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="machine">
+    <div class="hardware">
+      <div class="tube" data-service-tube aria-hidden="true">
+        <div class="program process-screen" data-service-program="0">
+          <slot name="program-0">
+            <div>
+              <b>Orden de trabajo</b>
+              <span>Recibida</span>
+              <span>En proceso</span>
+              <span>Entregada</span>
+            </div>
+          </slot>
+        </div>
+        <div class="program stock" data-service-program="1" hidden>
+          <slot name="program-1">
+            <div class="panel-mini">
+              <b>Pedidos de hoy</b>
+              <div><span>Azul 01</span><strong>Listo</strong></div>
+              <div><span>Lima 02</span><strong>En ruta</strong></div>
+            </div>
+          </slot>
+        </div>
+        <div class="program storefront" data-service-program="2" hidden>
+          <slot name="program-2">
+            <div class="web-mini">
+              <div class="shop-preview">
+                <div><b>Azul 01</b><small>S/ 180</small><strong>Comprar</strong></div>
+              </div>
+            </div>
+          </slot>
+        </div>
+        <div class="program nearby" data-service-program="3" hidden>
+          <slot name="program-3">
+            <div class="device-mini"><span>Reseñas</span><div>★★★★★</div></div>
+            <div class="chip-mini">NFC</div>
+          </slot>
+        </div>
+      </div>
+      <a
+        class="screen-detail"
+        data-service-detail
+        href={first.route}
+        aria-label={`Ver el servicio de ${first.name}`}
+      ></a>
+      <button
+        type="button"
+        class="space"
+        data-service-next
+        aria-label="Mostrar el siguiente servicio"
+        title="Cambiar de servicio"
+      ></button>
+    </div>
+  </div>
+
+  <div
+    id={`${idPrefix}service-info`}
+    class="channel-info"
+    data-service-info
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <p>{first.desc}</p>
+    <a class="btn" href={first.route}>{first.cta}</a>
+  </div>
+
+  <noscript>
+    <a href="#procesos">Procesos</a> · <a href="#web">Diseño web</a> ·
+    <a href="#sistemas">Sistemas</a> · <a href="#nfc">NFC y QR</a>
+  </noscript>
+
+</div>
+
+<script>
+  import { initServiceShowroom } from "../../scripts/interactive/service-showroom.js";
+  initServiceShowroom();
+</script>

@@ -1,0 +1,51 @@
+---
+/**
+ * ContactChannels — the WhatsApp / Correo definition list from
+ * #contacto in BRANDEAME-referencia.html (reference lines 867-869,
+ * contact activation at lines 1080-1090).
+ *
+ * Props:
+ * - whatsapp?: string — digits (any format; non-digits are stripped).
+ *   Empty/undefined renders the reference placeholder "Por confirmar"
+ *   as plain text (NO link is invented). A configured value renders a
+ *   real https://wa.me/<digits> link labelled with the value as given.
+ * - email?: string — empty/undefined renders "Por confirmar"; a value
+ *   renders a mailto: link.
+ * - remoteNote?: string — default "Todo el Perú" (reference copy for
+ *   "Atención remota").
+ *
+ * DOM contract: <dl> with <dd data-contact="phone|email"> so the parent
+ * can also drive it from JS if it prefers the reference pattern.
+ * No script: links are server-rendered from props only.
+ */
+interface Props {
+  whatsapp?: string;
+  email?: string;
+  remoteNote?: string;
+}
+
+const { whatsapp = "", email = "", remoteNote = "Todo el Perú" } = Astro.props;
+const whatsappDigits = whatsapp.replace(/\D/g, "");
+const whatsappHref = whatsappDigits ? `https://wa.me/${whatsappDigits}` : "";
+const emailValue = email.trim();
+const emailHref = emailValue ? `mailto:${emailValue}` : "";
+---
+
+<dl>
+  <div>
+    <dt>WhatsApp</dt>
+    <dd data-contact="phone">
+      {whatsappHref ? <a href={whatsappHref}>{whatsapp}</a> : "Por confirmar"}
+    </dd>
+  </div>
+  <div>
+    <dt>Correo</dt>
+    <dd data-contact="email">
+      {emailHref ? <a href={emailHref}>{emailValue}</a> : "Por confirmar"}
+    </dd>
+  </div>
+  <div>
+    <dt>Atención remota</dt>
+    <dd>{remoteNote}</dd>
+  </div>
+</dl>

@@ -1,0 +1,64 @@
+---
+/**
+ * DemoGallery — the .gallery mosaic from BRANDEAME-referencia.html
+ * (reference lines 786-793). Three scene cards (Tienda / Inmobiliaria /
+ * Restaurante with their reference subtitles) link to href="#prueba"
+ * carrying data-demo="0|1|2"; DemoShowcase's delegated listener selects
+ * the matching case when such a link is clicked. The compare-link card
+ * anchors to #comparar with the reference copy.
+ *
+ * Props:
+ * - images?: string[] — up to 3 image srcs aligned with the cards
+ *   (reference data-img="0|1|2"). Omit any entry to render the card
+ *   with text only; the copy is fully readable without images.
+ * - imageAlts?: string[] — alt text per card (cards are links whose
+ *   accessible name comes from the visible text, so decorative images
+ *   default to alt="").
+ * - showcaseHref?: string (default "#prueba")
+ * - compareHref?: string (default "#comparar")
+ *
+ * No script of its own: selection is handled by DemoShowcase
+ * (src/scripts/interactive/demo-showcase.js). Without JS the cards are
+ * plain anchors with readable copy.
+ */
+interface Props {
+  images?: string[];
+  imageAlts?: string[];
+  showcaseHref?: string;
+  compareHref?: string;
+}
+
+const {
+  images = [],
+  imageAlts = [],
+  showcaseHref = "#prueba",
+  compareHref = "#comparar",
+} = Astro.props;
+
+const cards = [
+  { title: "Tienda", subtitle: "Arma un pedido" },
+  { title: "Inmobiliaria", subtitle: "Elige una visita" },
+  { title: "Restaurante", subtitle: "Prueba la carta" },
+];
+---
+
+<section class="gallery" data-demo-gallery>
+  <h2 class="sr">Demos por negocio</h2>
+  <div class="mosaic">
+    {
+      cards.map((card, i) => (
+        <a href={showcaseHref} data-demo={String(i)}>
+          {images[i] && <img src={images[i]} alt={imageAlts[i] ?? ""} loading="lazy" />}
+          <span>
+            {card.title} <small>{card.subtitle}</small>
+          </span>
+        </a>
+      ))
+    }
+    <a href={compareHref} class="compare-link">
+      <b>ANTES<br />Y DESPUÉS</b>
+      <small>Compara dos catálogos</small>
+    </a>
+  </div>
+  <p>Elige una escena para probarla. Todos los negocios y productos son ejemplos.</p>
+</section>

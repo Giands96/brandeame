@@ -1,0 +1,145 @@
+---
+/**
+ * DemoShowcase — the interactive demo from #prueba in
+ * BRANDEAME-referencia.html (reference lines 719-727; case data and
+ * logic at lines 1091-1134). Business switcher (Tienda / Inmobiliaria /
+ * Restaurante, aria-pressed group "Cambiar de negocio") drives a
+ * canned 3-step simulation: choose an option → panel result →
+ * advance/restart. All copy is the reference copy, single-sourced in
+ * the `cases` array below and serialised into the root's
+ * data-demo-cases attribute for the script
+ * (src/scripts/interactive/demo-showcase.js).
+ *
+ * Props:
+ * - images?: Array<{ src: string; alt?: string }> — per-case photo for
+ *   the cover image (reference #product + data-img). A case's own
+ *   reference alt text is used when the prop omits alt. Omit images to
+ *   render without the cover photo; copy stays complete.
+ * - idPrefix?: string (default "") — prefixes ids (default matches the
+ *   reference: case-heading, demo-body, product).
+ *
+ * DOM contract: root [data-demo-showcase] (+ data-demo-cases JSON);
+ * buttons [data-case]; heading [data-demo-heading];
+ * image [data-demo-image]; body [data-demo-body] aria-live="polite".
+ * Any [data-demo="n"] link elsewhere on the page (DemoGallery) also
+ * selects case n via the script's delegated listener.
+ *
+ * Without JS: the first case renders server-side (heading, hint,
+ * options, action) and a <noscript> note invites enabling JavaScript,
+ * exactly like the reference.
+ */
+interface Props {
+  images?: Array<{ src: string; alt?: string }>;
+  idPrefix?: string;
+}
+
+const { images = [], idPrefix = "" } = Astro.props;
+
+/** Reference case copy (lines 1093-1099). {value}/{valueLower} are
+ *  filled by the script from the chosen option. */
+const cases = [
+  {
+    name: "Tienda",
+    title: "De ventas<br> a <em>almacén.</em>",
+    alt: "",
+    hint: "Elige una talla. Almacén recibirá el modelo y la talla que registró ventas, sin volver a escribirlos.",
+    values: ["38", "39", "40", "41"],
+    label: "Talla",
+    action: "Ver pedido en almacén",
+    result: "Pedido recibido",
+    description: "Azul 01 · Talla {value} · 1 par · S/ 180",
+    next: "Marcar como listo",
+    done: "Listo para recoger",
+    final: "Ventas ve que el par está separado y puede avisar al cliente sin llamar a almacén.",
+  },
+  {
+    name: "Inmobiliaria",
+    title: "Del plano<br> a <em>la visita.</em>",
+    alt: "Edificio de departamentos de ejemplo",
+    hint: "Departamento de 82 m² en Miraflores. Elige un horario para ver la solicitud que recibe el asesor.",
+    values: ["10:00", "12:00", "16:00"],
+    label: "Horario",
+    action: "Ver solicitud en agenda",
+    result: "Visita por confirmar",
+    description: "Sábado a las {value} · Miraflores · Departamento 302",
+    next: "Confirmar horario",
+    done: "Visita agendada",
+    final: "El horario queda reservado y el asesor sabe qué departamento mostrar.",
+  },
+  {
+    name: "Restaurante",
+    title: "De la carta<br> a <em>la cocina.</em>",
+    alt: "Fachada de la cevichería de ejemplo Marea",
+    hint: "Mesa 4 en Marea. Elige un plato y mira la comanda que recibe cocina.",
+    values: ["Ceviche", "Tiradito", "Causa"],
+    label: "Plato",
+    action: "Ver comanda",
+    result: "Comanda en cocina",
+    description: "Mesa 4 · 1 {valueLower} · Para servir en el local",
+    next: "Marcar como servido",
+    done: "Plato servido",
+    final: "El equipo de sala ve qué mesa ya recibió su pedido.",
+  },
+].map((entry, i) => ({
+  ...entry,
+  imageSrc: images[i]?.src ?? "",
+  alt: images[i]?.alt ?? entry.alt,
+}));
+
+const first = cases[0];
+const casesJson = JSON.stringify(cases);
+---
+
+<div data-demo-showcase data-demo-cases={casesJson}>
+  <div class="cover">
+    {
+      images[0]?.src && (
+        <img
+          id={`${idPrefix}product`}
+          data-demo-image
+          src={first.imageSrc}
+          alt={first.alt}
+        />
+      )
+    }
+  </div>
+  <div class="story">
+    <div class="kicker">Tu equipo en acción · Demo</div>
+    <h2 id={`${idPrefix}case-heading`} data-demo-heading set:html={first.title} />
+    <div class="choices" role="group" aria-label="Cambiar de negocio">
+      {
+        cases.map((entry, i) => (
+          <button type="button" data-case={String(i)} aria-pressed={String(i === 0)}>
+            {entry.name}
+          </button>
+        ))
+      }
+    </div>
+    <div id={`${idPrefix}demo-body`} data-demo-body aria-live="polite">
+      <p>{first.hint}</p>
+      <div class="options" role="group" aria-label={first.label}>
+        {
+          first.values.map((value, i) => (
+            <button
+              type="button"
+              data-option={String(i)}
+              aria-pressed={String(i === 0)}
+            >
+              {value}
+            </button>
+          ))
+        }
+      </div>
+      <button type="button" class="btn" data-next>{first.action}</button>
+    </div>
+    <noscript>
+      Prueba una tienda, una inmobiliaria o una carta digital activando
+      JavaScript en tu navegador.
+    </noscript>
+  </div>
+</div>
+
+<script>
+  import { initDemoShowcase } from "../../scripts/interactive/demo-showcase.js";
+  initDemoShowcase();
+</script>
