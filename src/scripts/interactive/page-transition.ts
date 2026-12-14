@@ -12,7 +12,7 @@
 
 const STORAGE_KEY = "brandeame-page-transition";
 const FLAG_MAX_AGE_MS = 5000;
-const COVER_MS = 580;
+const FALLBACK_MS = 850;
 
 function motionAllowed(): boolean {
   return (
@@ -77,9 +77,20 @@ export function initPageTransition(scope: ParentNode = document): number {
     } catch {
       /* arrival will simply skip the exit animation without storage */
     }
-    window.setTimeout(() => {
+    // Navigate at the end of the cover animation; the timeout is only a
+    // fallback (hidden tab, interrupted transition).
+    let navigated = false;
+    const navigate = (): void => {
+      if (navigated) return;
+      navigated = true;
+      overlay.removeEventListener("transitionend", onTransitionEnd);
       window.location.href = url.href;
-    }, COVER_MS);
+    };
+    const onTransitionEnd = (endEvent: TransitionEvent): void => {
+      if (endEvent.propertyName === "transform") navigate();
+    };
+    overlay.addEventListener("transitionend", onTransitionEnd);
+    window.setTimeout(navigate, FALLBACK_MS);
   });
 
   return 1;
