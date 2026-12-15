@@ -4,36 +4,36 @@
 // #web #nfc. [data-demo] on the sistemas CTA feeds the demo writer.
 ---
 
-<section class="ink pad catalog">
-  <div class="wrap split">
+<section class="ink pad catalog [--accent:var(--lime)] text-[var(--cream)] bg-[var(--ink)] py-[var(--gap)]">
+  <div class="wrap split w-[min(88%,1200px)] mx-auto max-[1000px]:w-[91%] max-[800px]:w-[89%] grid grid-cols-2 items-start gap-[8%] [&>*]:min-w-0 max-[1000px]:gap-[5%] max-[800px]:grid-cols-1 max-[800px]:gap-[2.25rem]">
     <div class="art loop" aria-hidden="true" data-animate="reveal">
-      <div class="order-sheet"><b>Orden de trabajo</b><span>Pedido recibido</span><span>En producción</span><span>Listo para entregar</span></div>
+      <div class="order-sheet"><b>Orden de trabajo</b><span class="flex items-center gap-[.6em]">Pedido recibido</span><span class="flex items-center gap-[.6em]">En producción</span><span class="flex items-center gap-[.6em]">Listo para entregar</span></div>
       <div class="ticket"><b>Pedido <span class="num">036</span></b><p>Azul 01 &nbsp;·&nbsp; Talla 39</p><span>Listo para recoger</span><div class="barcode"></div></div>
-      <div class="browser"><div class="dots">● ● ●</div><div class="preview"><img data-img="0" src="/img/zapatilla.webp" alt="" /><b>AZUL<br /><span class="num">01</span></b></div><svg viewBox="0 0 126 135"><use href="#cursor"/></svg></div>
+      <div class="browser"><div class="dots">● ● ●</div><div class="preview"><img data-img="0" src="/img/zapatilla.webp" alt="" /><b>AZUL<br /><span class="num">01</span></b></div><svg class="absolute right-[4cqw] bottom-[-12cqw] w-[20cqw] [animation:tap_4.2s_infinite]" viewBox="0 0 126 135"><use href="#cursor"/></svg></div>
       <div class="plastic"><b>BRANDEAME</b><strong>)))</strong><span>Deja tu reseña</span></div>
     </div>
     <div class="offers">
-      <article id="procesos" data-animate="reveal">
-        <div class="kicker">Mejora de procesos</div>
+      <article class="flex flex-col items-start justify-center min-h-[min(75svh,720px)] py-[3rem] px-0 max-[1000px]:min-h-[64svh] max-[800px]:min-h-0 max-[800px]:py-[3rem] max-[800px]:scroll-mt-0 max-[800px]:pt-0" id="procesos" data-animate="reveal">
+        <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem]">Mejora de procesos</div>
         <h2>Una tarea,<br /><em>paso a paso.</em></h2>
         <p>Revisamos cómo se atiende una solicitud, dónde espera y qué datos se copian. Te proponemos un recorrido más corto con responsables y una forma concreta de medir si mejora.</p>
         <p>Por ejemplo, para un equipo de ventas podemos comparar cuántas cotizaciones quedan sin respuesta antes y después de asignar un responsable a cada una.</p>
         <a class="under" href="/#enredos">Explorar situaciones habituales</a>
       </article>
-      <article id="sistemas" data-animate="reveal">
-        <div class="kicker">Sistemas a medida</div>
+      <article class="flex flex-col items-start justify-center min-h-[min(75svh,720px)] py-[3rem] px-0 max-[1000px]:min-h-[64svh] max-[800px]:min-h-0 max-[800px]:py-[3rem] max-[800px]:scroll-mt-0 [border-top:1px_solid_#fff8ed60] max-[800px]:pt-[2rem]" id="sistemas" data-animate="reveal">
+        <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem]">Sistemas a medida</div>
         <h2>Que nada se quede <em>en el chat.</em></h2>
         <p>Organizamos pedidos, citas o inventario en un panel que sigue tu forma de trabajar. Definimos quién registra cada operación y qué información necesita ver el equipo.</p>
         <a class="under" href="/?demo=0#prueba" data-demo="0">Probar el flujo de un pedido</a>
       </article>
-      <article id="web" data-animate="reveal">
-        <div class="kicker">Diseño web</div>
+      <article class="flex flex-col items-start justify-center min-h-[min(75svh,720px)] py-[3rem] px-0 max-[1000px]:min-h-[64svh] max-[800px]:min-h-0 max-[800px]:py-[3rem] max-[800px]:scroll-mt-0 [border-top:1px_solid_#fff8ed60] max-[800px]:pt-[2rem]" id="web" data-animate="reveal">
+        <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem]">Diseño web</div>
         <h2>Tu vitrina,<br /><em>abierta.</em></h2>
         <p>Una tienda por tallas, un catálogo de propiedades o un portafolio profesional. Diseñamos la navegación para que tus clientes encuentren lo que ofreces y puedan pedir, reservar o escribirte.</p>
         <a class="under" href="/demos">Explorar las demos</a>
       </article>
-      <article id="nfc" data-animate="reveal">
-        <div class="kicker">NFC y QR</div>
+      <article class="flex flex-col items-start justify-center min-h-[min(75svh,720px)] py-[3rem] px-0 max-[1000px]:min-h-[64svh] max-[800px]:min-h-0 max-[800px]:py-[3rem] max-[800px]:scroll-mt-0 [border-top:1px_solid_#fff8ed60] max-[800px]:pt-[2rem] max-[800px]:pb-0" id="nfc" data-animate="reveal">
+        <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem]">NFC y QR</div>
         <h2>Del mostrador<br /><em>al celular.</em></h2>
         <p>Tarjetas NFC para reseñas y exhibidores QR bajo pedido. El cliente acerca el celular o escanea el código y abre el enlace que elijas. Confirmamos el modelo disponible y las opciones de personalización antes de cotizar.</p>
         <a class="under" href="#alcance">Preparar mi consulta</a>

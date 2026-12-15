@@ -23,22 +23,22 @@ const navItems = [
 ];
 ---
 
-<footer>
-  <div class="wrap">
-    <div class="farewell" data-animate="reveal">
-      <h2>Empecemos por <em>una tarea.</em></h2>
+<footer class="[--accent:var(--lime)] text-[var(--cream)] bg-[var(--ink)] pb-[1rem] pt-0 px-0">
+  <div class="wrap w-[min(88%,1200px)] mx-auto max-[1000px]:w-[91%] max-[800px]:w-[89%]">
+    <div class="farewell flex items-center justify-between gap-[2rem] py-[var(--gap)] px-0 max-[800px]:flex-col max-[800px]:items-start" data-animate="reveal">
+      <h2 class="text-[clamp(2.5rem,5vw,5.3rem)]">Empecemos por <em>una tarea.</em></h2>
       <a class="btn text-ink" href="/servicios#alcance">Preparar mi consulta</a>
     </div>
-    <div class="bottom">
-      <nav class="nav" aria-label="Pie de página">
+    <div class="bottom flex items-center justify-between [border-top:1px_solid_#fff8ed66] py-[1.8rem] px-0 gap-[1rem] max-[800px]:flex-col max-[800px]:items-start">
+      <nav class="nav max-[800px]:flex-wrap max-[800px]:[gap:.6rem_1rem]" aria-label="Pie de página">
         {navItems.map((item) => (
-          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          <a class="max-[800px]:text-[.9rem]" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
             {item.label}
           </a>
         ))}
       </nav>
-      <a class="back" href="#contenido">Volver arriba</a>
+      <a class="back font-bold text-[1rem] whitespace-nowrap hover:text-[var(--lime)] max-[800px]:text-[.9rem]" href="#contenido">Volver arriba</a>
     </div>
-    <a class="big-brand" href="/">BRANDEAME</a>
+    <a class="big-brand block text-center text-[min(16.3vw,222px)] tracking-[-.04em] leading-[.92] text-[var(--cream)] [transition:color_.35s] hover:text-[var(--lime)] max-[800px]:text-[16.5vw]" href="/">BRANDEAME</a>
   </div>
 </footer>

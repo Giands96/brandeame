@@ -1,37 +1,5 @@
 ---
-/**
- * ServiceShowroom — the services console from .showroom in
- * BRANDEAME-referencia.html (reference lines 801-841; channel data and
- * selectService() logic at lines 1214-1257). Four toggle buttons
- * (Procesos / Sistemas / Diseño web / NFC y QR) switch one visible
- * "program" screen, retarget the detail link and the live info region,
- * and a `.space` button cycles to the next service. Arrow/Home/End
- * keys move between the buttons (reference behaviour).
- *
- * Props:
- * - idPrefix?: string (default "") — prefixes ids. Default matches the
- *   reference: service-info.
- *
- * Slots (one mini-screen per service; reference defaults render, parent
- * may replace any slot with its visuals):
- * - "program-0" … "program-3" (Procesos / Sistemas / Diseño web / NFC y QR)
- *
- * Channel data (name/route/cta/desc) is the reference copy at lines
- * 1214-1219, single-sourced below and serialised into the root's
- * data-service-channels attribute for the script
- * (src/scripts/interactive/service-showroom.ts). On load the channel
- * matching the URL hash (e.g. #web) is pre-selected, mirroring the
- * reference alignService().
- *
- * DOM contract: root [data-service-showroom]; buttons [data-channel]
- * aria-pressed + aria-controls; panels [data-service-program]
- * (hidden except active); detail link [data-service-detail]; next
- * button [data-service-next]; info [data-service-info]
- * aria-live="polite" aria-atomic="true" with <p> + <a>.
- *
- * Without JS: the first program screen and the Procesos info render,
- * plus the reference <noscript> nav links.
- */
+
 interface Props {
   idPrefix?: string;
 }
@@ -68,17 +36,17 @@ const first = channels[0];
 const channelsJson = JSON.stringify(channels);
 ---
 
-<div class="wrap console-inner" data-service-showroom data-service-channels={channelsJson}>
-  <h2 class="console-name" data-animate="reveal">Servicios</h2>
+<div class="wrap console-inner w-[min(88%,1200px)] mx-auto max-[1000px]:w-[91%] max-[800px]:w-[89%] grid justify-between content-center [grid-template-columns:51%_42%] [grid-template-rows:1fr_auto_auto_auto_1fr] [min-height:min(calc(94svh_-_var(--nav)),840px)] py-[clamp(60px,6.5vw,105px)] px-0 max-[800px]:[min-height:0] max-[800px]:[padding-block:clamp(38px,7vw,55px)_clamp(46px,8vw,72px)] max-[800px]:grid-cols-1 max-[800px]:[grid-template-rows:auto] max-[800px]:justify-items-center max-[800px]:pt-[2rem]" data-service-showroom data-service-channels={channelsJson}>
+  <h2 class="console-name [grid-area:2/1] [font:700_.97rem/1.2_var(--font-body)] tracking-[.09em] flex items-center gap-[.65rem] uppercase mb-[1.65rem] max-[800px]:[grid-area:auto] max-[800px]:text-[.87rem] max-[800px]:mb-[1.75rem]" data-animate="reveal">Servicios</h2>
   <div
-    class="console-menu"
+    class="console-menu grid justify-items-start gap-[.04em] [font-family:var(--font-display)] text-[min(6.8vw,94px)] leading-[.98] [grid-area:3/1] max-[800px]:[grid-area:auto] max-[800px]:[grid-row:3] max-[800px]:mt-[2.15rem] max-[800px]:text-[min(6.8vw,2.55rem)] max-[800px]:[grid-template-columns:repeat(4,auto)] max-[800px]:justify-center max-[800px]:gap-[2.5vw] max-[540px]:[grid-template-columns:auto_auto] max-[540px]:justify-items-center max-[540px]:text-[6.85vw] max-[540px]:[gap:.25rem_2rem] max-[540px]:mt-[1.25rem] max-[350px]:gap-[3vw]"
     role="group"
     aria-label="Elige un servicio para ver una muestra"
     data-service-buttons
   >
     {
       channels.map((channel, i) => (
-        <button
+        <button class="block relative whitespace-nowrap tracking-[-.046em] text-[var(--cream)] max-[800px]:py-[.32em] max-[800px]:px-0 max-[800px]:min-h-[44px] max-[540px]:w-full max-[540px]:text-center"
           type="button"
           aria-pressed={i === 0}
           aria-controls={`${idPrefix}service-info`}
@@ -90,21 +58,21 @@ const channelsJson = JSON.stringify(channels);
     }
   </div>
 
-  <div class="machine">
+  <div class="machine [grid-area:1/2/-1/3] relative self-center isolate mr-[3%] min-[801px]:max-[1100px]:w-[107%] min-[801px]:max-[1100px]:ml-[-7%] max-[800px]:[grid-area:auto] max-[800px]:w-[min(75%,37svh,340px)] max-[800px]:m-0 max-[800px]:[grid-row:2]">
     <div class="hardware">
-      <img class="cabinet" src="/img/computadora.webp" alt="" />
-      <div class="tube" data-service-tube aria-hidden="true">
-        <div class="program process-screen" data-service-program="0">
+      <img class="cabinet w-full aspect-square h-auto" src="/img/computadora.webp" alt="" />
+      <div class="tube absolute left-[13.8%] right-[19.5%] top-[20.9%] bottom-[37.2%] overflow-hidden rounded-[6cqw] text-[var(--cream)] [background:radial-gradient(ellipse_at_52%_65%,#24314c55,transparent_75%)] after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:[background:repeating-linear-gradient(0deg,transparent_0_2px,#1112220f_2px_3px)] after:opacity-[.75]" data-service-tube aria-hidden="true">
+        <div class="program process-screen absolute inset-0 grid place-items-center" data-service-program="0">
           <slot name="program-0">
-            <div>
-              <b>Orden de trabajo</b>
-              <span>Recibida</span>
-              <span>En proceso</span>
-              <span>Entregada</span>
+            <div class="w-[72%] [font:700_3.7cqw/1.45_var(--font-body)]">
+              <b class="block [font-family:var(--font-display)] font-normal text-[5cqw] leading-[1.1] tracking-[-.024em] mb-[2cqw]">Orden de trabajo</b>
+              <span class="flex items-center gap-[.6em]">Recibida</span>
+              <span class="flex items-center gap-[.6em]">En proceso</span>
+              <span class="flex items-center gap-[.6em]">Entregada</span>
             </div>
           </slot>
         </div>
-        <div class="program stock" data-service-program="1" hidden>
+        <div class="program stock absolute inset-0 grid place-items-center" data-service-program="1" hidden>
           <slot name="program-1">
             <div class="panel-mini">
               <b>Pedidos de hoy</b>
@@ -113,7 +81,7 @@ const channelsJson = JSON.stringify(channels);
             </div>
           </slot>
         </div>
-        <div class="program storefront" data-service-program="2" hidden>
+        <div class="program storefront absolute inset-0 grid place-items-center" data-service-program="2" hidden>
           <slot name="program-2">
             <div class="web-mini">
               <div class="shop-preview">
@@ -122,7 +90,7 @@ const channelsJson = JSON.stringify(channels);
             </div>
           </slot>
         </div>
-        <div class="program nearby" data-service-program="3" hidden>
+        <div class="program nearby absolute inset-0 grid place-items-center" data-service-program="3" hidden>
           <slot name="program-3">
             <div class="device-mini"><span>Reseñas</span><div>★★★★★</div></div>
             <div class="chip-mini">NFC</div>
@@ -130,14 +98,14 @@ const channelsJson = JSON.stringify(channels);
         </div>
       </div>
       <a
-        class="screen-detail"
+        class="screen-detail absolute left-[13.8%] right-[19.5%] top-[20.9%] bottom-[37.2%] rounded-[6cqw] focus-visible:[outline:3px_dashed_var(--blue)]"
         data-service-detail
         href={first.route}
         aria-label={`Ver el servicio de ${first.name}`}
       ></a>
       <button
         type="button"
-        class="space"
+        class="space absolute left-[20.8%] top-[88.4%] h-[6.2%] w-[33.8%] rounded-[1.6cqw] [transition:box-shadow_.24s] [outline-color:var(--ink)] before:content-[''] before:absolute before:-top-[13px] before:-bottom-[13px] before:left-0 before:right-0 hover:[box-shadow:0_0_4cqw_1cqw_#cefe33ab] focus-visible:[box-shadow:0_0_4cqw_1cqw_#cefe33ab] active:[box-shadow:inset_0_1cqw_2cqw_#0d191a75]"
         data-service-next
         aria-label="Mostrar el siguiente servicio"
         title="Cambiar de servicio"
@@ -147,13 +115,13 @@ const channelsJson = JSON.stringify(channels);
 
   <div
     id={`${idPrefix}service-info`}
-    class="channel-info"
+    class="channel-info [grid-area:4/1] mt-[1.85rem] max-[800px]:[grid-area:auto] max-[800px]:text-center max-[800px]:mt-[1.35rem]"
     data-service-info
     aria-live="polite"
     aria-atomic="true"
   >
-    <p>{first.desc}</p>
-    <a class="btn bg-cream hover:bg-lime-pop text-ink" href={first.route}>{first.cta}</a>
+    <p class="min-h-[2.9em] text-[clamp(1.05rem,1.37vw,1.25rem)] tracking-[-.02em] max-w-[42ch] min-[801px]:max-[1100px]:min-h-[4.35em] max-[800px]:text-[1rem] max-[800px]:min-h-[4.35em] max-[800px]:text-balance max-[800px]:max-w-[37ch]">{first.desc}</p>
+    <a class="btn bg-cream hover:bg-lime-pop text-ink mt-[1.4rem] border-2 border-solid [border-color:var(--ink)] shadow-[0_4px_var(--ink)] px-[1.65rem] text-[1.05rem] hover:[border-color:var(--ink)] hover:text-[var(--cream)] max-[800px]:mt-[1.1rem] max-[800px]:text-[1rem]" href={first.route}>{first.cta}</a>
   </div>
 
   <noscript>

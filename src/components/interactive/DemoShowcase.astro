@@ -90,11 +90,11 @@ const first = cases[0];
 const casesJson = JSON.stringify(cases);
 ---
 
-<div data-demo-showcase data-demo-cases={casesJson}>
-  <div class="cover">
+<div class="contents" data-demo-showcase data-demo-cases={casesJson}>
+  <div class="cover group rounded-[9%] overflow-hidden max-[800px]:w-[min(100%,480px)] max-[800px]:mx-auto max-[540px]:w-[min(100%,33svh)]">
     {
       images[0]?.src && (
-        <img
+        <img class="w-full aspect-square min-h-[220px] [transition:scale_.55s_var(--ease)] group-hover:scale-[1.045]"
           id={`${idPrefix}product`}
           data-demo-image
           src={first.imageSrc}
@@ -104,18 +104,18 @@ const casesJson = JSON.stringify(cases);
     }
   </div>
   <div class="story">
-    <div class="kicker">Tu equipo en acción · Demo</div>
-    <h2 id={`${idPrefix}case-heading`} data-demo-heading set:html={first.title} />
-    <div class="choices" role="group" aria-label="Cambiar de negocio">
+    <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem] max-[540px]:mb-[.7rem]">Tu equipo en acción · Demo</div>
+    <h2 class="max-[540px]:text-[clamp(2.3rem,9vw,3rem)]" id={`${idPrefix}case-heading`} data-demo-heading set:html={first.title} />
+    <div class="choices flex flex-wrap items-center gap-[1.5rem] mt-[1.8rem] mb-[1.5rem] mx-0 text-[1rem] [border-bottom:1px_solid_#fff8ed44] max-[1000px]:gap-[1rem] max-[800px]:mt-[1rem] max-[800px]:mb-[1.35rem] max-[800px]:gap-[1.4rem] max-[540px]:gap-[1rem] max-[540px]:text-[.94rem] max-[540px]:mt-[.7rem] max-[540px]:mb-[1rem] max-[375px]:gap-[.75rem] max-[375px]:text-[.875rem] max-[350px]:gap-[.58rem] max-[350px]:text-[.83rem]" role="group" aria-label="Cambiar de negocio">
       {
         cases.map((entry, i) => (
-          <button type="button" data-case={String(i)} aria-pressed={String(i === 0)}>
+          <button class="py-[.7rem] px-0 font-bold [border-bottom:3px_solid_transparent] hover:text-[var(--lime)] hover:[border-color:var(--lime)] aria-[pressed=true]:text-[var(--lime)] aria-[pressed=true]:[border-color:var(--lime)]" type="button" data-case={String(i)} aria-pressed={String(i === 0)}>
             {entry.name}
           </button>
         ))
       }
     </div>
-    <div id={`${idPrefix}demo-body`} data-demo-body aria-live="polite">
+    <div class="min-h-[208px]" id={`${idPrefix}demo-body`} data-demo-body aria-live="polite">
       <p>{first.hint}</p>
       <div class="options" role="group" aria-label={first.label}>
         {

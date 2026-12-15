@@ -6,8 +6,8 @@
 import DemoShowcase from '../interactive/DemoShowcase.astro';
 ---
 
-<section class="ink pad" id="prueba">
-  <div class="wrap split lab">
+<section class="ink pad [--accent:var(--lime)] text-[var(--cream)] bg-[var(--ink)] py-[var(--gap)] max-[540px]:pt-[2rem]" id="prueba">
+  <div class="wrap split lab w-[min(88%,1200px)] mx-auto max-[1000px]:w-[91%] max-[800px]:w-[89%] grid items-center [grid-template-columns:1fr_.95fr] gap-[9%] [&>*]:min-w-0 max-[1000px]:gap-[5%] max-[800px]:grid-cols-1 max-[800px]:gap-[2.25rem] max-[800px]:max-w-[530px] max-[540px]:gap-[1.5rem]">
     <DemoShowcase
       images={[
         { src: '/img/zapatilla.webp', alt: 'Tienda de zapatillas' },

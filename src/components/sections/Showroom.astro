@@ -5,12 +5,12 @@
 import ServiceShowroom from '../interactive/ServiceShowroom.astro';
 ---
 
-<section class="showroom blue loop">
+<section class="showroom blue loop [--accent:var(--lime)] text-[var(--cream)] bg-[var(--blue)]">
   <ServiceShowroom>
-    <div slot="program-2" class="web-mini">
-      <div class="winbar"><i></i><i></i><i></i></div>
-      <div class="shop-preview"><img src="/img/zapatilla.webp" alt="" /><div><b>Azul <span class="num">01</span></b><small>S/ 180</small><strong>Comprar</strong></div></div>
-      <svg viewBox="0 0 126 135"><use href="#cursor"/></svg>
+    <div slot="program-2" class="web-mini relative w-[79%] rounded-[2.1cqw] [box-shadow:0_0_6cqw_#7d94ff20] bg-[var(--cream)] text-[var(--ink)]">
+      <div class="winbar flex items-center gap-[.8cqw] bg-[var(--blue)] py-[1.6cqw] px-[2.5cqw] rounded-t-[2cqw]"><i class="block bg-[var(--cream)] w-[1.5cqw] h-[1.5cqw] rounded-full"></i><i class="block bg-[var(--cream)] w-[1.5cqw] h-[1.5cqw] rounded-full"></i><i class="block bg-[var(--cream)] w-[1.5cqw] h-[1.5cqw] rounded-full"></i></div>
+      <div class="shop-preview flex items-center justify-between pt-[1.9cqw] pb-[1.9cqw] pl-[1.9cqw] pr-[3cqw]"><img class="w-1/2 aspect-square rounded-[1.4cqw] min-h-[40px]" src="/img/zapatilla.webp" alt="" /><div><b class="block [font-family:var(--font-display)] font-normal text-[5.5cqw] leading-[1] tracking-[-.035em]">Azul <span class="num">01</span></b><small class="block [font:bold_3cqw/1.55_var(--font-body)]">S/ 180</small><strong class="block mt-[1.1cqw] rounded-[4cqw] [font:bold_2.45cqw/1_var(--font-body)] bg-[var(--blue)] text-[var(--cream)] py-[1.4cqw] px-[2.6cqw]">Comprar</strong></div></div>
+      <svg class="w-[11cqw] absolute bottom-[-2.4cqw] right-[-3cqw] [animation:tap_2.6s_ease-in-out_infinite]" viewBox="0 0 126 135"><use href="#cursor"/></svg>
     </div>
   </ServiceShowroom>
   <noscript>

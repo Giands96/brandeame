@@ -8,15 +8,15 @@ const indexItems = [
 ];
 ---
 
-<section class="pad wrap home-menu">
-  <div class="kicker" data-animate="reveal">Cómo trabajamos</div>
-  <div class="split principle" data-animate="reveal">
-    <h2>Primero el proceso.<br /><em>Luego la herramienta.</em></h2>
-    <p>Seguimos una tarea real junto a quienes la hacen. A veces basta con quitar un paso o acordar quién responde. Cuando hace falta tecnología, diseñamos la solución y la probamos con tu equipo.</p>
+<section class="pad wrap home-menu py-[var(--gap)] w-[min(88%,1200px)] mx-auto max-[1000px]:w-[91%] max-[800px]:w-[89%]">
+  <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem]" data-animate="reveal">Cómo trabajamos</div>
+  <div class="split principle grid grid-cols-2 items-center gap-[8%] [&>*]:min-w-0 max-[1000px]:gap-[5%] max-[800px]:grid-cols-1 max-[800px]:gap-[2.25rem] max-[540px]:gap-[1.25rem]" data-animate="reveal">
+    <h2 class="text-[clamp(2.55rem,4.55vw,4.6rem)]">Primero el proceso.<br /><em>Luego la herramienta.</em></h2>
+    <p class="m-0">Seguimos una tarea real junto a quienes la hacen. A veces basta con quitar un paso o acordar quién responde. Cuando hace falta tecnología, diseñamos la solución y la probamos con tu equipo.</p>
   </div>
-  <div class="index" data-animate="reveal">
+  <div class="index mt-[3.5rem] [border-bottom:2px_solid] max-[800px]:mt-[2.5rem]" data-animate="reveal">
     {indexItems.map((item) => (
-      <a href={item.href}><b>{item.title}</b><span>{item.text}</span><i aria-hidden="true">+</i></a>
+      <a class="group grid items-center gap-[1rem] py-[1.75rem] px-0 [grid-template-columns:1fr_.73fr_auto] [border-top:2px_solid] [transition:padding_.4s_var(--ease),color_.25s] hover:px-[1.2rem] hover:text-[var(--blue)] focus-visible:px-[1.2rem] focus-visible:text-[var(--blue)] max-[800px]:[grid-template-columns:1fr_auto] max-[800px]:py-[1.4rem] max-[800px]:gap-[.44rem] max-[540px]:hover:px-[.25rem]" href={item.href}><b class="text-[clamp(2rem,3.5vw,3.5rem)]">{item.title}</b><span class="max-[800px]:text-[.95rem]">{item.text}</span><i class="[font:400_2.8rem/1_var(--font-body)] not-italic [transition:transform_.42s_var(--ease)] group-hover:[transform:rotate(90deg)] max-[800px]:[grid-column:2] max-[800px]:[grid-row:1/3]" aria-hidden="true">+</i></a>
     ))}
   </div>
 </section>

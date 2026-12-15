@@ -5,19 +5,19 @@
 import ContactChannels from '../interactive/ContactChannels.astro';
 ---
 
-<section class="wrap pad split contact">
+<section class="wrap pad split contact w-[min(88%,1200px)] mx-auto max-[1000px]:w-[91%] max-[800px]:w-[89%] py-[var(--gap)] grid grid-cols-2 items-center gap-[8%] [&>*]:min-w-0 max-[1000px]:gap-[5%] max-[800px]:grid-cols-1 max-[800px]:gap-[2.25rem] min-h-[75svh]">
   <div data-animate="reveal">
-    <div class="kicker">Contacto</div>
+    <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem]">Contacto</div>
     <h2>Hablemos.</h2>
     <ContactChannels whatsapp="+51 944888171" email="axeldelsolar.dev@gmail.com" />
   </div>
-  <div class="time" data-animate="reveal">
-    <div class="clock" aria-hidden="true">
-      <div class="face"><i></i><i></i></div>
-      <span class="hour"></span>
-      <span class="minute"></span>
-      <span class="sec"></span>
+  <div class="time text-center max-[540px]:mt-[.2rem]" data-animate="reveal">
+    <div class="clock bg-[var(--blue)] w-[min(82%,390px)] aspect-square relative rounded-full mx-auto [box-shadow:0_11px_0_var(--ink)] border-[3px] border-solid [container-type:inline-size] before:content-[''] before:absolute before:inset-[4%] before:[background:repeating-conic-gradient(var(--cream)_0_1.6deg,transparent_1.6deg_30deg)] before:rounded-full before:[mask:radial-gradient(transparent_61%,black_61%)] after:content-[''] after:absolute after:inset-[46%] after:bg-[var(--lime)] after:rounded-full after:z-[2] after:[mask:none] max-[800px]:max-w-[310px]" aria-hidden="true">
+      <div class="face absolute left-0 right-0 top-[24%] bottom-auto flex justify-center gap-[2%]"><i class="grid place-items-center w-[12%] aspect-[.8] rounded-full bg-[var(--cream)] before:content-[''] before:bg-[var(--ink)] before:w-[55%] before:aspect-[.8] before:rounded-full before:[transform:translate(var(--eyeX,0),var(--eyeY,0))]"></i><i class="grid place-items-center w-[12%] aspect-[.8] rounded-full bg-[var(--cream)] before:content-[''] before:bg-[var(--ink)] before:w-[55%] before:aspect-[.8] before:rounded-full before:[transform:translate(var(--eyeX,0),var(--eyeY,0))]"></i></div>
+      <span class="hour absolute left-[48%] bottom-[50%] h-[25%] w-[4%] bg-[var(--cream)] [transform-origin:50%_100%] rounded-[1rem]"></span>
+      <span class="minute absolute left-[48.5%] bottom-[50%] h-[36%] w-[3%] bg-[var(--cream)] [transform-origin:50%_100%] rounded-[1rem]"></span>
+      <span class="sec absolute left-[49.55%] bottom-[50%] h-[41%] w-[.9%] bg-[var(--lime)] [transform-origin:50%_100%] rounded-[1rem]"></span>
     </div>
-    <p>Lima, Perú &nbsp;·&nbsp; <time></time></p>
+    <p class="mt-[2rem] mb-0 mx-auto font-bold text-[1rem] max-[800px]:mt-[1.8rem]">Lima, Perú &nbsp;·&nbsp; <time></time></p>
   </div>
 </section>

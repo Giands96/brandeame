@@ -1,32 +1,24 @@
 ---
 /**
- * ContactForm — the consultation builder form (#brief) from
- * BRANDEAME-referencia.html (reference lines 859-865, submit/copy logic
- * at lines 1154-1170). There is no backend in the reference and none is
- * invented here: submit composes a draft message, shows an honest
- * preview, and offers copy-to-clipboard. Channel links (WhatsApp /
- * email) are rendered ONLY when the parent configures a real value via
- * props; otherwise the draft states the channel is "Por confirmar".
+ * ContactForm — chat-style quote brief for #alcance.
  *
- * Props:
- * - idPrefix?: string (default "") — prefixes every id so the component
- *   can be mounted more than once. With the default, ids match the
- *   reference exactly: brief, need, extra-brief, draft, copy.
- * - whatsapp?: string — configured number (any format). When set, the
- *   draft shows a WhatsApp link whose ?text= is filled with the composed
- *   message on submit. When empty, no link is rendered.
- * - email?: string — configured address. When set, the draft shows a
- *   mailto: link whose ?body= is filled on submit. When empty, no link.
- * - contactHref?: string (default "#contacto") — "Contacto" link in the
- *   draft (reference copy).
+ * The brief reads as a short conversation: the bot asks (services as quick
+ * reply chips, then the task description), the visitor's composed message
+ * appears as an outgoing bubble, and the bot replies with the send actions
+ * (WhatsApp / correo / Contacto) as the same pill buttons used elsewhere on
+ * the page. No backend: the message is only prepared, never sent from here.
  *
- * Slots: none. Behaviour: src/scripts/interactive/contact-form.ts
- * (auto-initialised by the <script> below; safe without JS — the form
- * fields and copy render as plain HTML, submit is a no-op reload).
- *
- * Integration note: TimeMeter's "Incluir en mi consulta" CTA targets
- * the textarea id `${idPrefix}need` (default "need") and the status
- * `${idPrefix}extra-brief` — keep idPrefix "" if both are mounted.
+ * Script contract (src/scripts/interactive/contact-form.ts):
+ * - root: [data-contact-form]
+ * - checkboxes: input[type="checkbox"][name="service"]
+ * - textarea: [data-contact-need]
+ * - draft block: [data-contact-draft] (starts hidden), message: [data-contact-message]
+ * - draft status: [data-draft-status] (role="status")
+ * - form status: [data-form-status] (role="status")
+ * - character counter: [data-contact-count]
+ * - context note: [data-contact-extra] (also keeps id `${idPrefix}extra-brief`)
+ * - channel actions, only rendered when the parent configured a real value:
+ *     [data-whatsapp-link] / [data-email-link]
  */
 interface Props {
   idPrefix?: string;
@@ -54,71 +46,105 @@ const emailValue = email.trim();
 const emailHrefBase = emailValue ? `mailto:${emailValue}` : "";
 ---
 
-<form
-  id={`${idPrefix}brief`}
-  data-contact-form
->
-  <fieldset>
-    <legend>Arma tu consulta</legend>
-    <small>Puedes dejar estas opciones en blanco si aún no sabes qué elegir.</small>
-    {
-      services.map((service) => (
-        <label>
-          <input type="checkbox" name="service" value={service} /> {service}
-        </label>
-      ))
-    }
-  </fieldset>
+<form id={`${idPrefix}brief`} data-contact-form class="chat">
+  <!-- Turno 1 · bot: servicios como respuestas rápidas -->
+  <div class="chat-turn chat-turn--bot">
+    <span class="chat-avatar" aria-hidden="true">
+      <svg viewBox="0 0 100 100" focusable="false"><use href="#flower"></use></svg>
+    </span>
+    <div class="chat-bubble chat-bubble--bot" role="group" aria-labelledby={`${idPrefix}q-services`}>
+      <p class="chat-q chat-q--lead" id={`${idPrefix}q-services`}>Arma tu consulta</p>
+      <p class="chat-sub">Puedes dejar estas opciones en blanco si aún no sabes qué elegir.</p>
+      <div class="chat-chips">
+        {
+          services.map((service) => (
+            <label class="chip">
+              <input type="checkbox" name="service" value={service} />
+              <span class="chip-face">{service}</span>
+            </label>
+          ))
+        }
+      </div>
+    </div>
+  </div>
 
-  <label for={`${idPrefix}need`}>Describe una tarea que te gustaría mejorar</label>
-  <small id={`${idPrefix}extra-brief`} role="status"></small>
-  <textarea
-    id={`${idPrefix}need`}
-    data-contact-need
-    rows="3"
-    maxlength="800"
-    placeholder="Copiamos cada pedido del chat a dos hojas y a veces se pierde la dirección."
-  ></textarea>
+  <!-- Turno 2 · bot: la tarea, con el campo de respuesta dentro de la burbuja -->
+  <div class="chat-turn chat-turn--bot">
+    <span class="chat-avatar" aria-hidden="true">
+      <svg viewBox="0 0 100 100" focusable="false"><use href="#flower"></use></svg>
+    </span>
+    <div class="chat-bubble chat-bubble--bot chat-ask">
+      <label class="chat-q" for={`${idPrefix}need`}>Describe una tarea que te gustaría mejorar</label>
+      <small class="chat-extra" id={`${idPrefix}extra-brief`} data-contact-extra role="status"></small>
+      <textarea
+        id={`${idPrefix}need`}
+        data-contact-need
+        rows="3"
+        maxlength="800"
+        placeholder="Copiamos cada pedido del chat a dos hojas y a veces se pierde la dirección."
+      ></textarea>
+      <p class="chat-error" data-form-status role="status"></p>
+      <div class="chat-foot">
+        <span class="chat-count" data-contact-count aria-hidden="true"></span>
+        <button class="btn chat-send" type="submit">
+          Preparar mensaje
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
-  <p data-form-status role="status"></p>
-
-  <button class="btn" type="submit">Preparar mensaje</button>
-
-  <div id={`${idPrefix}draft`} data-contact-draft hidden>
-    <p></p>
-    {
-      whatsappHref && (
-        <a
-          class="under"
-          data-whatsapp-link
-          data-base-href={whatsappHref}
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Enviar por WhatsApp
-        </a>
-      )
-    }
-    {
-      emailHrefBase && (
-        <a class="under" data-email-link data-base-href={emailHrefBase} href={emailHrefBase}>
-          Enviar por correo
-        </a>
-      )
-    }
-    {
-      !whatsappHref && !emailHrefBase && (
-        <small data-channel-pending>
-          WhatsApp y correo: por confirmar. Tu mensaje todavía no se ha enviado.
-        </small>
-      )
-    }
-    <button type="button" class="under" id={`${idPrefix}copy`} data-contact-copy>
-      Copiar texto
-    </button>
-    <a class="under" href={contactHref}>Contacto</a>
-    <small role="status" data-draft-status></small>
+  <!-- Turno 3 · mensaje listo: burbuja propia + respuesta del bot con los canales -->
+  <div class="chat-draft" id={`${idPrefix}draft`} data-contact-draft hidden>
+    <div class="chat-turn chat-turn--user">
+      <div class="chat-bubble chat-bubble--user">
+        <p data-contact-message></p>
+      </div>
+    </div>
+    <div class="chat-turn chat-turn--bot">
+      <span class="chat-avatar" aria-hidden="true">
+        <svg viewBox="0 0 100 100" focusable="false"><use href="#flower"></use></svg>
+      </span>
+      <div class="chat-bubble chat-bubble--bot chat-reply">
+        <small class="chat-status" role="status" data-draft-status></small>
+        <div class="chat-actions">
+          {
+            whatsappHref && (
+              <a
+                class="btn chat-btn chat-btn--wa"
+                data-whatsapp-link
+                data-base-href={whatsappHref}
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Enviar por WhatsApp
+              </a>
+            )
+          }
+          {
+            emailHrefBase && (
+              <a
+                class="btn chat-btn chat-btn--mail"
+                data-email-link
+                data-base-href={emailHrefBase}
+                href={emailHrefBase}
+              >
+                Enviar por correo
+              </a>
+            )
+          }
+          <a class="btn chat-btn chat-btn--ghost" href={contactHref}>Contacto</a>
+        </div>
+        {
+          !whatsappHref && !emailHrefBase && (
+            <small class="chat-pending" data-channel-pending>
+              WhatsApp y correo: por confirmar. Tu mensaje todavía no se ha enviado.
+            </small>
+          )
+        }
+      </div>
+    </div>
   </div>
 </form>
 
@@ -126,3 +152,391 @@ const emailHrefBase = emailValue ? `mailto:${emailValue}` : "";
   import { initContactForm } from "../../scripts/interactive/contact-form.ts";
   initContactForm();
 </script>
+
+<style>
+  /* Chat thread — bubbles on the lime section, using the site tokens. */
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    min-width: 0;
+  }
+
+  .chat-draft {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    margin-top: 0;
+  }
+
+  .chat-turn {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    min-width: 0;
+  }
+
+  .chat-turn--user {
+    justify-content: flex-end;
+  }
+
+  .chat-avatar {
+    flex: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    margin-top: .1rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--lime);
+    display: grid;
+    place-items: center;
+  }
+
+  .chat-avatar svg {
+    display: block;
+    width: 52%;
+    height: 52%;
+  }
+
+  .chat-bubble {
+    min-width: 0;
+    padding: 1.05rem 1.2rem;
+    border-radius: 1.2rem;
+  }
+
+  .chat-bubble--bot {
+    flex: 1;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-bottom-left-radius: .3rem;
+  }
+
+  .chat-bubble--user {
+    max-width: 86%;
+    background: var(--ink);
+    color: var(--cream);
+    border-bottom-right-radius: .3rem;
+  }
+
+  .chat-q {
+    display: block;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+  }
+
+  .chat-q--lead {
+    font-size: 1.55rem;
+    line-height: 1.05;
+    letter-spacing: -.04em;
+  }
+
+  .chat-sub {
+    margin: .4rem 0 0;
+    max-width: 40ch;
+    font-size: .95rem;
+    line-height: 1.4;
+  }
+
+  /* Quick replies */
+  .chat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .95rem;
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+    gap: 0;
+    padding: 0;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .chip input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chip-face {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .55rem .95rem;
+    border: 2px solid var(--ink);
+    border-radius: 10rem;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: .95rem;
+    line-height: 1;
+    transition: transform .3s var(--ease), background .2s, color .2s;
+  }
+
+  .chip-face::before {
+    content: '';
+    flex: none;
+    width: .8rem;
+    height: .8rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    transition: background .2s, border-color .2s, transform .3s var(--ease);
+  }
+
+  .chip:hover input:not(:checked) + .chip-face {
+    transform: translateY(-2px);
+  }
+
+  .chip:active .chip-face {
+    transform: scale(.96);
+  }
+
+  .chip input:checked + .chip-face {
+    background: var(--ink);
+    color: var(--cream);
+    transform: rotate(-1.5deg);
+  }
+
+  .chip input:checked + .chip-face::before {
+    background: var(--lime);
+    border-color: var(--lime);
+    transform: scale(1.08);
+  }
+
+  .chip:hover input:checked + .chip-face {
+    transform: rotate(-1.5deg) translateY(-2px);
+  }
+
+  .chip input:focus-visible + .chip-face {
+    outline: 3px dashed currentColor;
+    outline-offset: 5px;
+  }
+
+  /* Composer */
+  .chat-extra {
+    display: block;
+    margin: .5rem 0 0;
+    max-width: 42ch;
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+
+  .chat-extra:empty {
+    display: none;
+  }
+
+  .chat-ask textarea {
+    margin: .8rem 0 0;
+    min-height: 6.2rem;
+    border-radius: .9rem;
+    line-height: 1.45;
+    transition: border-color .2s;
+  }
+
+  .chat-ask textarea::placeholder {
+    color: #202329a6;
+  }
+
+  .chat-ask textarea:focus {
+    border-color: var(--blue);
+  }
+
+  .chat-error {
+    margin: .6rem 0 0;
+    max-width: none;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .chat-error:empty {
+    display: none;
+  }
+
+  .chat-foot {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-top: .85rem;
+  }
+
+  .chat-count {
+    margin-right: auto;
+    font-size: .85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #20232999;
+  }
+
+  .chat-count:empty {
+    display: none;
+  }
+
+  .chat-send {
+    gap: .5rem;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .chat-send svg {
+    width: 1.1em;
+    height: 1.1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .3s var(--ease);
+  }
+
+  .chat-send:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Prepared message + reply */
+  .chat-bubble--user p {
+    margin: 0;
+    max-width: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .chat-status {
+    display: block;
+    margin-top: 0;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .chat-pending {
+    display: block;
+    margin-top: .75rem;
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+
+  .chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: .9rem;
+  }
+
+  .chat-btn {
+    padding: 1rem 1.35rem;
+    font-size: 1rem;
+    min-height: 48px;
+  }
+
+  /* Same button family as the rest of the page: pill .btn, ink border,
+     hero-style lime sticker for the primary channel. */
+  .chat-btn--wa {
+    background: var(--lime);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 0 4px var(--ink);
+  }
+
+  .chat-btn--mail {
+    background: var(--cream);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .chat-btn--ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .chat-btn--wa:hover,
+  .chat-btn--mail:hover,
+  .chat-btn--ghost:hover {
+    background: var(--blue);
+    color: var(--cream);
+  }
+
+  @media (max-width: 800px) {
+    .chat {
+      gap: 1rem;
+    }
+
+    .chat-draft {
+      gap: 1rem;
+    }
+
+    .chat-turn {
+      gap: .55rem;
+    }
+
+    .chat-avatar {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .chat-bubble {
+      padding: .95rem 1rem;
+      border-radius: 1.05rem;
+    }
+
+    .chat-bubble--bot {
+      border-bottom-left-radius: .3rem;
+    }
+
+    .chat-bubble--user {
+      max-width: 92%;
+      border-bottom-right-radius: .3rem;
+    }
+
+    .chat-q--lead {
+      font-size: 1.35rem;
+    }
+
+    .chat-chips {
+      gap: .45rem;
+      margin-top: .85rem;
+    }
+
+    .chip-face {
+      padding: .5rem .8rem;
+      font-size: .9rem;
+    }
+
+    .chat-foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: .5rem;
+    }
+
+    .chat-count {
+      margin-right: 0;
+      text-align: right;
+    }
+
+    .chat-send {
+      width: 100%;
+    }
+
+    .chat-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .chat-btn {
+      width: 100%;
+    }
+  }
+</style>

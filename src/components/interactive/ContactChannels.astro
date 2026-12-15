@@ -31,21 +31,21 @@ const emailValue = email.trim();
 const emailHref = emailValue ? `mailto:${emailValue}` : "";
 ---
 
-<dl>
-  <div>
-    <dt>WhatsApp</dt>
+<dl class="mt-[3rem] [border-bottom:1px_solid] max-[800px]:mt-[2.2rem] max-[800px]:mb-[1.5rem] max-[800px]:mx-0">
+  <div class="flex items-center justify-between flex-wrap gap-[1rem] py-[1.4rem] px-0 [border-top:1px_solid] max-[540px]:text-[1rem] max-[540px]:gap-[.5rem] max-[375px]:text-[.95rem]">
+    <dt class="font-bold">WhatsApp</dt>
     <dd data-contact="phone">
-      {whatsappHref ? <a href={whatsappHref}>{whatsapp}</a> : "Por confirmar"}
+      {whatsappHref ? <a class="underline" href={whatsappHref}>{whatsapp}</a> : "Por confirmar"}
     </dd>
   </div>
-  <div>
-    <dt>Correo</dt>
+  <div class="flex items-center justify-between flex-wrap gap-[1rem] py-[1.4rem] px-0 [border-top:1px_solid] max-[540px]:text-[1rem] max-[540px]:gap-[.5rem] max-[375px]:text-[.95rem]">
+    <dt class="font-bold">Correo</dt>
     <dd data-contact="email">
-      {emailHref ? <a href={emailHref}>{emailValue}</a> : "Por confirmar"}
+      {emailHref ? <a class="underline" href={emailHref}>{emailValue}</a> : "Por confirmar"}
     </dd>
   </div>
-  <div>
-    <dt>Atención remota</dt>
+  <div class="flex items-center justify-between flex-wrap gap-[1rem] py-[1.4rem] px-0 [border-top:1px_solid] max-[540px]:text-[1rem] max-[540px]:gap-[.5rem] max-[375px]:text-[.95rem]">
+    <dt class="font-bold">Atención remota</dt>
     <dd>{remoteNote}</dd>
   </div>
 </dl>

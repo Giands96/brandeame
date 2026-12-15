@@ -37,20 +37,20 @@ const snags = [
 ];
 ---
 
-<section class="ink loop pad" id="enredos">
-  <div class="wrap snag">
-    <div class="snag-title" data-animate="reveal">
-      <div class="kicker">El día a día</div>
-      <h2>Aquí se enreda<br /><em>el trabajo.</em></h2>
+<section class="ink loop pad [--accent:var(--lime)] text-[var(--cream)] bg-[var(--ink)] py-[var(--gap)]" id="enredos">
+  <div class="wrap snag w-[min(88%,1200px)] mx-auto max-[1000px]:w-[91%] max-[800px]:w-[89%] grid justify-between items-center [grid-template-columns:44%_49%] [grid-template-rows:auto_1fr] max-[800px]:grid-cols-1 max-[800px]:[grid-template-rows:auto] max-[800px]:justify-items-center">
+    <div class="snag-title [grid-area:1/1] max-[800px]:[grid-area:auto] max-[800px]:text-center" data-animate="reveal">
+      <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem] max-[800px]:justify-center">El día a día</div>
+      <h2 class="max-[350px]:text-[2.32rem]">Aquí se enreda<br /><em>el trabajo.</em></h2>
     </div>
-    <div id="ring" aria-hidden="true"><img src="/img/telefono.webp" alt="" /></div>
-    <div class="snag-options" data-animate="reveal">
+    <div id="ring" class="[grid-area:2/1] mt-[1.5rem] w-[74%] justify-self-start max-[800px]:[grid-area:auto] max-[800px]:justify-self-center max-[800px]:w-[min(63%,250px)] max-[800px]:mt-[1.2rem] max-[800px]:mb-[1.8rem]" aria-hidden="true"><img class="aspect-square object-contain w-full min-h-[180px] [animation:ringing_7s_ease-in-out_infinite] [transform-origin:50%_90%]" src="/img/telefono.webp" alt="" /></div>
+    <div class="snag-options [grid-area:1/2/3/3] max-[800px]:[grid-area:auto] max-[800px]:w-[min(100%,540px)]" data-animate="reveal">
       {snags.map((snag) => (
-        <details name="snag" data-accordion open={snag.open}>
-          <summary>{snag.title}</summary>
-          <p>{snag.body}</p>
-          <p><b>Primer cambio</b>{snag.change}</p>
-          <a href="/servicios#alcance" class="under" data-problem={snag.problem}>{snag.cta}</a>
+        <details class="[border-top:1px_solid_#fff8ed77] last:[border-bottom:1px_solid_#fff8ed77]" name="snag" data-accordion open={snag.open}>
+          <summary class="text-[clamp(1.25rem,2vw,1.8rem)] leading-[1.15] py-[1rem] px-0 tracking-[-.035em] max-[800px]:text-[1.22rem] max-[800px]:min-h-[4.5rem] max-[350px]:text-[1.1rem]">{snag.title}</summary>
+          <p class="p-0 max-w-[44ch] leading-[1.45]">{snag.body}</p>
+          <p class="p-0 max-w-[44ch] leading-[1.45]"><b class="block text-[var(--lime)] mb-[.3em] [font-family:var(--font-body)] font-bold tracking-[0]">Primer cambio</b>{snag.change}</p>
+          <a href="/servicios#alcance" class="under mt-[1.4rem] mb-[1.8rem] mx-0 text-[1rem]" data-problem={snag.problem}>{snag.cta}</a>
         </details>
       ))}
     </div>

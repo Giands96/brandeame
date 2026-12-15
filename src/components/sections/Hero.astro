@@ -2,35 +2,134 @@
 // Hero + ticker. GSAP hooks: .hero.stage.loop, .headline, .cat-repel/.cat-float,
 // .yarn, .pointer, .ticker.loop. Image slots keep the reference positions;
 // the parent seam swaps in extracted assets (cat / yarn ball).
-const tickerWords = [ 'Pedidos', 'Inventario', 'Seguimiento', 'Reservas', 'Producción', 'Entregas', 'Atención al cliente' ];
+const tickerWords = [
+  "Pedidos",
+  "Inventario",
+  "Seguimiento",
+  "Reservas",
+  "Producción",
+  "Entregas",
+  "Atención al cliente",
+];
 ---
 
-<section class="hero stage loop">
-  <div class="headline" data-animate="hero">
-    <h1>
-      <span class="line">Tu negocio</span>
-      <span class="line sell"><span>sin</span> <span>enredos.</span><svg aria-hidden="true" viewBox="0 0 420 34"><use href="#scribble"/></svg></span>
+<section class="hero stage loop flex flex-col items-center justify-center text-center [padding:clamp(3.2rem,7svh,7rem)_0_clamp(3.75rem,8svh,7rem)] [min-height:min(82svh,900px)] max-[1000px]:[min-height:min(74svh,740px)] max-[800px]:[min-height:0] max-[800px]:[padding:clamp(4.5rem,10svh,7.5rem)_0] max-[540px]:[padding:3.4rem_0_3rem]">
+  <div
+    class="headline relative w-[6.32em] isolate [font-size:min(11.6vw,20svh,12.1rem)] max-[800px]:text-[15vw] max-[540px]:w-[5.12em] max-[540px]:text-[16.9vw]"
+    data-animate="hero"
+  >
+    <h1 class="text-[inherit] uppercase leading-[.88] tracking-[-.04em]">
+      <span class="line block relative whitespace-nowrap text-left text-[var(--blue)] max-[540px]:text-center">
+        Tu negocio
+      </span>
+      <span class="line sell block relative whitespace-nowrap w-max ml-auto mr-0 text-[.89em] text-[var(--ink)] max-[540px]:text-[1em] max-[540px]:mx-auto max-[540px]:mt-[.015em] max-[540px]:mb-0 max-[540px]:leading-[.93]">
+        <span class="max-[540px]:block max-[540px]:text-[1.19em]">sin</span>{" "}
+        <span class="max-[540px]:block max-[540px]:text-[1.26em]">
+          enredos.
+        </span>
+        <svg
+          class="absolute h-auto w-[75%] -z-10 left-[24%] bottom-[-.24em] text-[var(--blue)] [transform:rotate(-1.6deg)_scaleY(.66)] max-[540px]:left-[6%] max-[540px]:w-[86%] max-[540px]:bottom-[-.25em] min-[541px]:bottom-[-.19em]"
+          aria-hidden="true"
+          viewBox="0 0 420 34"
+        >
+          <use href="#scribble" />
+        </svg>
+      </span>
     </h1>
-    <div class="cat-anchor" aria-hidden="true">
-      <div class="cat-repel"><div class="cat-float"><img class="cat" src="/img/gato.webp" alt="" /></div></div>
+    <div
+      class="cat-anchor absolute left-[-.34em] bottom-[-.5em] w-[1.84em] aspect-square pointer-events-none z-[2] max-[540px]:w-[2.12em] max-[540px]:left-[-.32em] max-[540px]:bottom-[.65em] min-[541px]:w-[1.87em] min-[541px]:left-[-.29em] min-[541px]:bottom-[-.49em]"
+      aria-hidden="true"
+    >
+      <div class="cat-repel">
+        <div class="cat-float [animation:bob_3.4s_ease-in-out_infinite_alternate]">
+          <img
+            class="cat w-full h-full aspect-square object-contain [filter:drop-shadow(0_.035em_.018em_#2023291a)]"
+            src="/img/gato.webp"
+            alt=""
+          />
+        </div>
+      </div>
     </div>
-    <div class="yarn" aria-hidden="true"><img src="/img/ovillo.webp" alt="" /></div>
-    <svg aria-hidden="true" class="rays" viewBox="0 0 95 91"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><path d="M56 68l-48 1M64 46 26 23M82 31 74 5"/></g></svg>
-    <svg class="shiny first" viewBox="0 0 80 95" aria-hidden="true"><use href="#shine"/></svg>
-    <svg class="shiny second" viewBox="0 0 80 95" aria-hidden="true"><use href="#shine"/></svg>
-    <svg class="pointer" viewBox="0 0 126 135" aria-hidden="true"><use href="#cursor"/></svg>
+    <div
+      class="yarn absolute right-[.08em] top-[-.07em] w-[1.02em] [transform:rotate(12deg)] [transition:transform_.6s_var(--ease)] hover:[transform:rotate(-18deg)_translateY(-6%)] max-[540px]:w-[1.04em] max-[540px]:top-[.93em] max-[540px]:right-[.32em]"
+      aria-hidden="true"
+    >
+      <img
+        class="w-full h-auto aspect-square [filter:drop-shadow(.03em_.04em_.03em_#2023291c)]"
+        src="/img/ovillo.webp"
+        alt=""
+      />
+    </div>
+    <svg
+      aria-hidden="true"
+      class="rays absolute pointer-events-none w-[.34em] top-[.91em] left-[-.42em] text-[var(--blue)] [transform:rotate(4deg)] max-[540px]:w-[.26em] max-[540px]:left-[-.22em] max-[540px]:top-[1.12em]"
+      viewBox="0 0 95 91"
+    >
+      <g
+        fill="none"
+        stroke="currentColor"
+        stroke-width="9"
+        stroke-linecap="round"
+      >
+        <path d="M56 68l-48 1M64 46 26 23M82 31 74 5" />
+      </g>
+    </svg>
+    <svg
+      class="shiny first absolute pointer-events-none w-[.235em] top-[-.05em] right-[-.23em] text-[var(--lime)] [transform:rotate(10deg)] [animation:twinkle_1.6s_ease-in-out_infinite_alternate] max-[540px]:top-[.96em] max-[540px]:right-[.08em] max-[540px]:w-[.23em]"
+      viewBox="0 0 80 95"
+      aria-hidden="true"
+    >
+      <use href="#shine" />
+    </svg>
+    <svg
+      class="shiny second absolute pointer-events-none w-[.15em] top-[.24em] right-[-.35em] text-[var(--blue)] [animation:twinkle_1.6s_ease-in-out_infinite_alternate] [animation-delay:-1.3s] max-[540px]:top-[1.22em] max-[540px]:right-[-.04em]"
+      viewBox="0 0 80 95"
+      aria-hidden="true"
+    >
+      <use href="#shine" />
+    </svg>
+    <svg
+      class="pointer absolute pointer-events-none w-[.58em] right-[-.55em] bottom-[-.27em] [transform:rotate(-8deg)] [animation:tap_4.2s_infinite] min-[541px]:right-[-.61em]"
+      viewBox="0 0 126 135"
+      aria-hidden="true"
+    >
+      <use href="#cursor" />
+    </svg>
   </div>
-  <div class="pitch" data-animate="reveal">
-    <p>Ordenamos los procesos de tu negocio y creamos herramientas a medida para que tu equipo sepa <strong>qué sigue, quién lo hace y cuándo.</strong></p>
-    <a href="#enredos" class="btn">Encontrar por dónde empezar</a>
+  <div
+    class="pitch mt-[clamp(2.6rem,4.45vw,4.8rem)] max-[800px]:mt-[3.25rem] max-[800px]:px-[5%] max-[800px]:py-0 max-[540px]:mt-[2.5rem]"
+    data-animate="reveal"
+  >
+    <p class="mx-auto max-w-[51ch] text-[clamp(1.05rem,1.37vw,1.38rem)] leading-[1.32] tracking-[-.027em] text-balance max-[1000px]:max-w-[40ch] max-[540px]:max-w-[35ch] max-[540px]:leading-[1.4] max-[540px]:text-[1rem]">
+      Ordenamos los procesos de tu negocio y creamos herramientas a medida para
+      que tu equipo sepa <strong>qué sigue, quién lo hace y cuándo.</strong>
+    </p>
+    <a
+      href="#enredos"
+      class="btn bg-[var(--lime)] text-[var(--ink)] mt-[1.7rem] border-2 border-solid [border-color:var(--ink)] shadow-[0_4px_var(--ink)] px-[1.65rem] hover:bg-[var(--blue)] hover:text-[var(--cream)] max-[800px]:mt-[1.4rem] max-[540px]:text-[1rem] max-[540px]:px-[1rem] max-[350px]:text-[.94rem]"
+    >
+      Encontrar por dónde empezar
+    </a>
   </div>
 </section>
 
-<div class="ticker loop" aria-hidden="true">
+<div
+  class="ticker loop flex bg-[var(--blue)] py-[1.3rem] px-0 overflow-hidden text-[var(--cream)] max-[800px]:py-[1.05rem]"
+  aria-hidden="true"
+>
   {[0, 1].map(() => (
-    <div>
+    <div class="flex items-center shrink-0 [animation:glide_34s_linear_infinite]">
       {tickerWords.map((word) => (
-        <span>{word}<svg aria-hidden="true" viewBox="0 0 100 100"><use href="#flower"/></svg></span>
+        <span class="flex items-center shrink-0 text-[clamp(1.5rem,2.4vw,2.65rem)] tracking-[-.02em] whitespace-nowrap uppercase max-[540px]:text-[1.32rem]">
+          {word}
+          <svg
+            class="w-[.92em] mx-[1.18em] text-[var(--lime)] [animation:spin_14s_linear_infinite]"
+            aria-hidden="true"
+            viewBox="0 0 100 100"
+          >
+            <use href="#flower" />
+          </svg>
+        </span>
       ))}
     </div>
   ))}

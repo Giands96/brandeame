@@ -16,16 +16,16 @@ const steps = [
 ];
 ---
 
-<section class="blue pad bench">
-  <div class="wrap split">
+<section class="blue pad bench [--accent:var(--lime)] text-[var(--cream)] bg-[var(--blue)] py-[var(--gap)]">
+  <div class="wrap split w-[min(88%,1200px)] mx-auto max-[1000px]:w-[91%] max-[800px]:w-[89%] grid grid-cols-2 items-center gap-[8%] [&>*]:min-w-0 max-[1000px]:gap-[5%] max-[800px]:grid-cols-1 max-[800px]:gap-[2.25rem] max-[800px]:max-w-[550px]">
     <div data-animate="reveal">
       <h2>Del «ya casi»<br />al <em>«listo para entregar».</em></h2>
       <p>En un taller de confección, cada llamada para consultar un pedido interrumpe la producción. El primer paso es acordar cómo saber en qué etapa va cada encargo.</p>
       <a class="under" href="/servicios#proceso">Así trabajamos contigo</a>
     </div>
-    <ol class="worklog" data-animate="reveal">
+    <ol class="worklog list-none p-0 pl-[1.8rem] relative m-0 before:content-[''] before:absolute before:top-[.7rem] before:left-[.4rem] before:bottom-0 before:[border-left:2px_dashed_#fff8ed99] before:[mask-image:linear-gradient(#000_80%,transparent)]" data-animate="reveal">
       {steps.map((step) => (
-        <li><h3>{step.title}</h3><p>{step.text}</p></li>
+        <li class="relative mt-[2.4rem] first:mt-0 before:content-[''] before:w-[1rem] before:aspect-square before:absolute before:top-[.38rem] before:left-[-1.86rem] before:rounded-full before:bg-[var(--lime)] before:[box-shadow:0_0_0_6px_var(--blue)]"><h3 class="[font:700_clamp(1.22rem,1.7vw,1.65rem)/1.15_var(--font-body)] tracking-[-.035em] mb-[.5rem]">{step.title}</h3><p class="text-[1.055rem]">{step.text}</p></li>
       ))}
     </ol>
   </div>

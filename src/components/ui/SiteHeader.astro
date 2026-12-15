@@ -21,7 +21,7 @@ const navItems = [
 
 <header>
   <div class="top wrap">
-    <a class="brand" href="/" aria-label="Brandeame, inicio">BRANDEAME</a>
+    <a class="brand w-1/2 h-auto" href="/" aria-label="Brandeame, inicio"><img src="/img/brandeame-logo.png" alt="" /></a>
     <nav class="nav" id="principal" data-nav aria-label="Principal">
       {navItems.map((item) => (
         <a class="font-manrope uppercase" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
@@ -39,3 +39,77 @@ const navItems = [
     </div>
   </div>
 </header>
+
+<style>
+  /*
+   * Mobile menu open/close motion (<=800px only; desktop untouched).
+   * Driven purely by the `.open` class navigation.ts already toggles,
+   * so no JS change is needed. The panel stays rendered (display:flex)
+   * and animates opacity/transform; visibility flips immediately when
+   * opening and after the fade when closing, which also removes the
+   * closed panel from tab order and pointer hit-testing.
+   * These scoped rules beat the global mobile rules in tailwind.css
+   * (`.top .nav` display:none / `.top .nav.open` display:flex) because
+   * the global sheet is `@layer components` -- unlayered author styles
+   * outrank layered ones -- and the repeated `.top .nav` shape plus
+   * Astro's cid attribute gives higher specificity anyway.
+   * Manual motion-off needs no mirror rule here: the global
+   * `.motion-off * { transition: none !important; }` already cancels
+   * these transitions, so open/close becomes instant.
+   */
+  @media (max-width: 800px) {
+    .top .nav {
+      display: flex;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-0.5rem);
+      transform-origin: top;
+      pointer-events: none;
+      transition:
+        opacity 300ms var(--ease),
+        transform 300ms var(--ease),
+        visibility 0s linear 300ms;
+    }
+
+    .top .nav.open {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      transition:
+        opacity 300ms var(--ease),
+        transform 300ms var(--ease),
+        visibility 0s linear 0s;
+    }
+
+    /* Links fade/rise with the panel; the hover underline (::after)
+       keeps its own global transform transition, unaffected. */
+    .top .nav a {
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity 200ms var(--ease),
+        transform 200ms var(--ease);
+    }
+
+    .top .nav.open a {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Stagger only when opening: delays live on the .open rule, so
+       closing (class removed) falls back to the base 0ms delay and
+       every link fades out together with the panel. */
+    .top .nav.open a:nth-child(2) { transition-delay: 35ms; }
+    .top .nav.open a:nth-child(3) { transition-delay: 70ms; }
+    .top .nav.open a:nth-child(4) { transition-delay: 105ms; }
+    .top .nav.open a:nth-child(5) { transition-delay: 140ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .top .nav,
+      .top .nav a {
+        transition: none;
+      }
+    }
+  }
+</style>

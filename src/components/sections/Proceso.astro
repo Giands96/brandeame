@@ -24,14 +24,14 @@ const steps = [
 ];
 ---
 
-<section class="pad wrap split steps" id="proceso">
+<section class="pad wrap split steps py-[var(--gap)] w-[min(88%,1200px)] mx-auto max-[1000px]:w-[91%] max-[800px]:w-[89%] grid grid-cols-2 items-start gap-[8%] [&>*]:min-w-0 max-[1000px]:gap-[5%] max-[800px]:grid-cols-1 max-[800px]:gap-[2.25rem]" id="proceso">
   <div data-animate="reveal">
-    <div class="kicker">El proceso</div>
+    <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem]">El proceso</div>
     <h2>De la charla<br /><em>a la entrega.</em></h2>
   </div>
   <div data-animate="reveal">
     {steps.map((step) => (
-      <details data-accordion open={step.open}><summary>{step.title}</summary><p>{step.text}</p></details>
+      <details class="[border-bottom:1px_solid] first:[border-top:1px_solid]" data-accordion open={step.open}><summary>{step.title}</summary><p>{step.text}</p></details>
     ))}
   </div>
 </section>

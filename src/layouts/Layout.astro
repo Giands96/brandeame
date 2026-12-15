@@ -75,9 +75,9 @@ const {
       </defs>
     </svg>
     <div class="page-transition" aria-hidden="true"></div>
-    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <a class="skip absolute w-px h-px overflow-hidden [clip-path:inset(50%)] focus:fixed focus:top-0 focus:right-auto focus:bottom-auto focus:left-0 focus:bg-[var(--lime)] focus:z-[9999] focus:p-[1rem]" href="#contenido">Saltar al contenido</a>
     <SiteHeader currentPath={Astro.url.pathname} />
-    <main id="contenido" tabindex="-1">
+    <main class="overflow-clip" id="contenido" tabindex="-1">
       <slot />
     </main>
     <SiteFooter currentPath={Astro.url.pathname} />

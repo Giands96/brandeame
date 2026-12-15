@@ -42,23 +42,23 @@ const cards = [
 ];
 ---
 
-<section class="gallery" data-demo-gallery>
-  <h2 class="sr">Demos por negocio</h2>
-  <div class="mosaic">
+<section class="gallery [padding:1.15vw] max-[800px]:p-[8px]" data-demo-gallery>
+  <h2 class="sr absolute w-px h-px overflow-hidden [clip-path:inset(50%)]">Demos por negocio</h2>
+  <div class="mosaic grid mx-auto [grid-template-columns:2fr_1fr_1fr] [grid-template-rows:repeat(2,min(24vw,385px))] gap-[6px] max-w-[1600px] max-[800px]:grid-cols-2 max-[800px]:[grid-template-rows:75vw_48vw_43vw]">
     {
       cards.map((card, i) => (
-        <a href={showcaseHref} data-demo={String(i)}>
-          {images[i] && <img src={images[i]} alt={imageAlts[i] ?? ""} loading="lazy" />}
-          <span>
-            {card.title} <small>{card.subtitle}</small>
+        <a class="group relative overflow-hidden rounded-[10px] isolate first:[grid-row:span_2] first:bg-[var(--lime)] max-[800px]:first:[grid-row:auto] max-[800px]:first:[grid-column:span_2]" href={showcaseHref} data-demo={String(i)}>
+          {images[i] && <img class="w-full h-full min-h-0 object-cover [transition:transform_.55s_var(--ease)] group-hover:[transform:scale(1.07)_rotate(-3deg)] max-[800px]:[a:first-child_&]:object-contain" src={images[i]} alt={imageAlts[i] ?? ""} loading="lazy" />}
+          <span class="absolute left-0 right-0 bottom-0 top-auto [background:linear-gradient(transparent,#121418f0)] pt-[20%] pb-[7%] px-[7%] [font-family:var(--font-display)] text-[clamp(1.8rem,3vw,3.5rem)] leading-[1] tracking-[-.025em] text-[var(--cream)] max-[800px]:text-[clamp(1.4rem,5.9vw,2.5rem)] max-[800px]:pt-[30%] max-[800px]:px-[5%] max-[375px]:text-[6.15vw] [a:first-child_&]:text-[clamp(3rem,5vw,5.5rem)] max-[540px]:[a:first-child_&]:text-[2.6rem]">
+            {card.title} <small class="block [font:700_1rem/1.2_var(--font-body)] tracking-[0] mt-[.35rem] max-[1000px]:text-[.9rem] max-[800px]:text-[.85rem] max-[375px]:text-[.81rem]">{card.subtitle}</small>
           </span>
         </a>
       ))
     }
-    <a href={compareHref} class="compare-link">
-      <b>ANTES<br />Y DESPUÉS</b>
-      <small>Compara dos catálogos</small>
+    <a href={compareHref} class="compare-link group relative overflow-hidden rounded-[10px] isolate [grid-column:span_2] bg-[var(--blue)] flex flex-col justify-center pl-[6%] text-[var(--cream)]">
+      <b class="text-[min(5vw,5rem)] max-[800px]:text-[9vw]">ANTES<br />Y DESPUÉS</b>
+      <small class="block [font:700_1rem/1.2_var(--font-body)] tracking-[0] mt-[.35rem] max-[1000px]:text-[.9rem] max-[800px]:text-[.85rem] max-[375px]:text-[.81rem]">Compara dos catálogos</small>
     </a>
   </div>
-  <p>Elige una escena para probarla. Todos los negocios y productos son ejemplos.</p>
+  <p class="mt-[1.6rem] mb-[1.6rem] mx-auto max-w-none text-center text-[1rem] max-[800px]:mt-[1.1rem] max-[800px]:mb-[1.6rem] max-[800px]:max-w-[90%]">Elige una escena para probarla. Todos los negocios y productos son ejemplos.</p>
 </section>

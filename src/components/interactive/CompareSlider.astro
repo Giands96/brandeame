@@ -52,7 +52,7 @@ const clamped = Math.min(100, Math.max(0, initial));
 
 <slot name="header">
   <div>
-    <div class="kicker">Antes y después</div>
+    <div class="kicker flex items-center gap-[.65rem] mb-[1.5rem] text-[.91rem] font-bold tracking-[.06em] uppercase text-[var(--accent)] before:content-[''] before:h-[1.1em] before:w-[4px] before:bg-current before:[transform:skew(-16deg)] max-[800px]:mb-[1.05rem]">Antes y después</div>
     <h2>La misma zapatilla.<br /><em>Otra compra.</em></h2>
     <p>
       Desliza la línea para comparar una lista de productos con una ficha
@@ -61,31 +61,31 @@ const clamped = Math.min(100, Math.max(0, initial));
   </div>
 </slot>
 
-<div class="compare" data-compare style={`--x:${clamped}%`}>
-  <div class="new" data-compare-after>
+<div class="compare relative [container-type:inline-size] aspect-[1.1] bg-[var(--lime)] overflow-hidden rounded-[6%] border-2 border-solid focus-within:[outline:3px_dashed_var(--blue)] focus-within:[outline-offset:6px]" data-compare style={`--x:${clamped}%`}>
+  <div class="new absolute inset-0 p-[8%] text-[4cqw] flex justify-center flex-col text-center items-center" data-compare-after>
     <slot name="after">
-      {imageSrc && <img src={imageSrc} alt={imageAlt} />}
-      <b>Azul <span class="num">01</span> &nbsp; <span class="num">S/ 180</span></b>
+      {imageSrc && <img class="h-[75%] object-contain" src={imageSrc} alt={imageAlt} />}
+      <b class="text-[7cqw]">Azul <span class="num">01</span> &nbsp; <span class="num">S/ 180</span></b>
       <span>38 &nbsp; 39 &nbsp; 40 &nbsp; 41</span>
     </slot>
   </div>
-  <div class="old" data-compare-before>
+  <div class="old absolute inset-0 p-[8%] text-[4cqw] flex justify-center flex-col bg-[#efefef] [clip-path:inset(0_calc(100%_-_var(--x,48%))_0_0)] [font-family:Georgia,serif]" data-compare-before>
     <slot name="before">
       <b>Catálogo de calzado</b>
-      <hr />
+      <hr class="w-full border-0 [border-top:1px_solid_#bbb] my-[4%] mx-0" />
       Modelo 01 / Azul<br />
       Tallas del 38 al 41<br />
       Precio S/ 180
-      <hr />
+      <hr class="w-full border-0 [border-top:1px_solid_#bbb] my-[4%] mx-0" />
       Modelo 02 / Verde<br />
       Consultar disponibilidad
-      <hr />
+      <hr class="w-full border-0 [border-top:1px_solid_#bbb] my-[4%] mx-0" />
       Pedidos por mensaje
     </slot>
   </div>
-  <div class="bar" aria-hidden="true"></div>
-  <label class="sr sr-only" for={`${idPrefix}compare-range`}>{label}</label>
-  <input
+  <div class="bar absolute left-[var(--x,48%)] top-0 bottom-0 w-[3px] bg-[var(--ink)] before:content-['\u2039_\u203a'] before:absolute before:top-1/2 before:left-1/2 before:[transform:translate(-50%,-50%)] before:w-[3.25rem] before:aspect-square before:grid before:place-items-center before:bg-[var(--ink)] before:text-[var(--cream)] before:[font:700_1.5rem_var(--font-body)] before:rounded-full" aria-hidden="true"></div>
+  <label class="sr sr-only absolute w-px h-px overflow-hidden [clip-path:inset(50%)]" for={`${idPrefix}compare-range`}>{label}</label>
+  <input class="absolute inset-0 cursor-[ew-resize] opacity-0 w-full h-full m-0 [touch-action:pan-y] min-h-[44px]"
     id={`${idPrefix}compare-range`}
     data-compare-input
     type="range"
